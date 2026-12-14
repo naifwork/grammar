@@ -26,6 +26,46 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          // Emit a single self-contained standalone HTML file at docs/index.html
+          // so the app can be opened directly or served via GitHub Pages (/docs) with zero build steps.
+          const distHtmlPath = path.join(distDir, 'index.html');
+          if (fs.existsSync(distHtmlPath)) {
+            let html = fs.readFileSync(distHtmlPath, 'utf-8');
+
+            // Inline linked stylesheet(s)
+            html = html.replace(
+              /<link\s+[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/gi,
+              (match, href: string) => {
+                const cssPath = path.resolve(distDir, href.replace(/^\.?\//, ''));
+                if (!fs.existsSync(cssPath)) return match;
+                const css = fs.readFileSync(cssPath, 'utf-8').replace(/<\/style/gi, '<\\/style');
+                return `<style>${css}</style>`;
+              },
+            );
+
+            // Extract and inline module script at the end of <body> as an IIFE
+            let inlinedScript = '';
+            html = html.replace(
+              /<script\s+[^>]*src="([^"]+)"[^>]*><\/script>/gi,
+              (match, src: string) => {
+                const jsPath = path.resolve(distDir, src.replace(/^\.?\//, ''));
+                if (!fs.existsSync(jsPath)) return match;
+                const js = fs.readFileSync(jsPath, 'utf-8').replace(/<\/script/gi, '<\\/script');
+                inlinedScript += `<script>(function(){\n${js}\n})();</script>\n`;
+                return '';
+              },
+            );
+
+            if (inlinedScript) {
+              html = html.replace('</body>', `${inlinedScript}  </body>`);
+            }
+
+            const docsDir = path.resolve(__dirname, 'docs');
+            fs.mkdirSync(docsDir, {recursive: true});
+            fs.writeFileSync(path.join(docsDir, 'index.html'), html, 'utf-8');
+            fs.writeFileSync(path.join(docsDir, '.nojekyll'), '', 'utf-8');
+          }
         },
       },
     ],
