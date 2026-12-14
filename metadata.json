@@ -1,0 +1,6 @@
+{
+  "name": "غرفة القواعد | معمل اللغة الإنجليزية التفاعلي",
+  "description": "السبورة البصرية المركّزة لتفكيك قواعد اللغة الإنجليزية وشرح صفحات الكتب والتمارين محلياً داخل المتصفح.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

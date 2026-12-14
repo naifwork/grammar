@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>غرفة القواعد | معمل اللغة الإنجليزية التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Alyamama:wght@300..800&family=Baloo+Bhaijaan+2:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #05130e;
+      --bg-card: rgba(11, 38, 29, 0.72);
+      --bg-card-solid: #0a241b;
+      --bg-elevated: rgba(16, 52, 40, 0.85);
+      --border-emerald: rgba(16, 185, 129, 0.25);
+      --border-bright: rgba(52, 211, 153, 0.5);
+      --emerald-main: #10b981;
+      --emerald-light: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+
+      /* Grammar Semantic Colors */
+      --c-subj: #38bdf8;
+      --c-subj-bg: rgba(56, 189, 248, 0.14);
+      --c-aux: #fbbf24;
+      --c-aux-bg: rgba(251, 191, 36, 0.15);
+      --c-verb: #34d399;
+      --c-verb-bg: rgba(52, 211, 153, 0.15);
+      --c-obj: #c084fc;
+      --c-obj-bg: rgba(192, 132, 252, 0.15);
+      --c-prep: #fb7185;
+      --c-prep-bg: rgba(251, 113, 133, 0.14);
+      --c-err: #f87171;
+      --c-err-bg: rgba(248, 113, 113, 0.14);
+
+      /* Fonts */
+      --font-ar-main: 'Alyamama', sans-serif;
+      --font-ar-badge: 'Baloo Bhaijaan 2', sans-serif;
+      --font-en: 'ABeeZee', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ar-main);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #040f0b 0%, #071b14 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.75;
+      padding-bottom: 40px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #040e0a; }
+    ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(52, 211, 153, 0.6); }
+
+    .en-text, bdi[dir="ltr"] { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; }
+    .en-italic { font-family: var(--font-en); font-style: italic; direction: ltr; unicode-bidi: isolate; }
+    .en-chip {
+      display: inline-block; font-family: var(--font-en); direction: ltr; unicode-bidi: isolate;
+      background: rgba(14, 116, 144, 0.34); border: 1px solid rgba(103, 232, 249, 0.55);
+      color: #ecfeff; padding: 1px 10px; border-radius: 8px; font-size: 0.92em; font-weight: 400;
+      margin: 0 3px; vertical-align: baseline; letter-spacing: 0.25px; box-shadow: 0 2px 8px rgba(6, 182, 212, 0.18);
+    }
+
+    .ar-badge-font, .legend-item, .token-role, .branch-badge, .mode-tag, .studio-step-badge, .pill-option, .preset-chip, .golden-rule-box h4, .slide-tab {
+      font-family: var(--font-ar-badge); font-weight: 400;
+    }
+
+    .built-by-footer {
+      max-width: 1200px; margin: 26px auto 0; padding: 14px 20px; text-align: center;
+      color: var(--text-secondary); font-size: 0.88rem; border-top: 1px solid rgba(16, 185, 129, 0.18);
+    }
+    .built-by-footer strong { font-family: var(--font-en); color: var(--emerald-light); font-weight: 400; letter-spacing: 0.4px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 20px; }
+
+    .app-header {
+      background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-emerald); border-radius: 20px; padding: 16px 22px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .brand-area { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.2));
+      border: 1px solid var(--border-bright); display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+    .brand-title h1 { font-size: 1.45rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+    .brand-title p { font-size: 0.85rem; color: var(--text-secondary); opacity: 0.88; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .voice-control-box {
+      display: flex; align-items: center; gap: 8px; background: rgba(5, 19, 14, 0.75);
+      border: 1px solid var(--border-emerald); padding: 6px 12px; border-radius: 12px; flex-wrap: wrap;
+    }
+    .voice-control-box label { font-size: 0.82rem; color: var(--text-secondary); white-space: nowrap; }
+    select, input[type="text"], textarea {
+      font-family: var(--font-ar-main); background: rgba(4, 15, 11, 0.85); color: #fff;
+      border: 1px solid var(--border-emerald); border-radius: 10px; padding: 7px 12px;
+      font-size: 0.88rem; outline: none; transition: all 0.2s ease;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--emerald-light); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
+    .voice-select { max-width: 185px; font-family: var(--font-en); font-size: 0.82rem; }
+    .speed-btn {
+      background: rgba(16, 185, 129, 0.15); color: var(--emerald-light); border: 1px solid var(--border-emerald);
+      border-radius: 8px; padding: 4px 8px; font-family: var(--font-en); font-size: 0.8rem; cursor: pointer;
+    }
+    .sample-voice-btn {
+      background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px; padding: 4px 10px; font-family: var(--font-ar-badge); font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: 0.2s;
+    }
+    .sample-voice-btn:hover { background: rgba(56, 189, 248, 0.3); color: #fff; }
+
+    .btn {
+      font-family: var(--font-ar-badge); border: 1px solid var(--border-emerald); background: rgba(16, 185, 129, 0.14);
+      color: var(--text-primary); padding: 8px 15px; border-radius: 12px; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn:hover { background: rgba(16, 185, 129, 0.25); border-color: var(--emerald-light); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669); border-color: #34d399; color: #03150e;
+      font-weight: 800; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #34d399, #10b981); color: #02110b; }
+    .btn-amber { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .btn-amber:hover { background: rgba(251, 191, 36, 0.28); }
+    .btn-sky { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+    .btn-sky:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
+
+    .curtain-wrapper {
+      background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border-emerald);
+      border-radius: 20px; margin-bottom: 20px; overflow: hidden; transition: all 0.35s ease; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .curtain-header {
+      padding: 14px 22px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid transparent; user-select: none;
+    }
+    .curtain-wrapper.open .curtain-header { border-bottom-color: var(--border-emerald); }
+    .curtain-header-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; color: var(--emerald-light); flex-wrap: wrap; }
+    .curtain-body { padding: 20px 22px; display: none; }
+    .curtain-wrapper.open .curtain-body { display: block; }
+    .studio-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    @media (max-width: 900px) { .studio-grid { grid-template-columns: 1fr; } }
+    .studio-box { background: rgba(4, 16, 12, 0.65); border: 1px solid var(--border-emerald); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .studio-step-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); padding: 3px 12px; border-radius: 99px; width: fit-content;
+    }
+    .mode-pills, .depth-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-option {
+      flex: 1; min-width: 130px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border-emerald);
+      background: rgba(11, 38, 29, 0.5); color: var(--text-secondary); font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all 0.2s;
+    }
+    .pill-option.active { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald-light); color: #fff; box-shadow: 0 0 12px rgba(16, 185, 129, 0.2); }
+    .presets-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .preset-chip {
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #bae6fd;
+      padding: 4px 11px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .preset-chip:hover { background: rgba(56, 189, 248, 0.22); color: #fff; }
+    .json-textarea { width: 100%; min-height: 155px; font-family: var(--font-en); direction: ltr; font-size: 0.84rem; resize: vertical; line-height: 1.5; }
+
+    .board-card {
+      background: var(--bg-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-emerald); border-radius: 24px; padding: 24px; box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .lesson-top-bar {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+    }
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;
+    }
+    @media (max-width: 768px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-card {
+      border-radius: 14px; padding: 14px 16px; border: 1px solid var(--border-emerald);
+      background: rgba(4, 16, 12, 0.72);
+    }
+    .compare-card.ar-logic { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.06); }
+    .compare-card.en-logic { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.09); }
+    .compare-badge {
+      font-family: var(--font-ar-badge); font-size: 0.86rem; font-weight: 700;
+      margin-bottom: 6px; display: inline-block;
+    }
+    .multi-lesson-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px; padding: 10px 14px; margin-bottom: 18px;
+    }
+    .lesson-switch-pill {
+      font-family: var(--font-ar-badge); background: rgba(4, 16, 12, 0.8);
+      border: 1px solid var(--border-emerald); color: #bae6fd; padding: 6px 13px;
+      border-radius: 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .lesson-switch-pill:hover { border-color: #38bdf8; color: #fff; }
+    .lesson-switch-pill.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: #7dd3fc;
+      color: #fff; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px;
+    }
+    .pillar-card {
+      background: rgba(4, 16, 12, 0.78); border: 1px solid var(--border-emerald);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .pillar-card.pillar-what { border-top: 3px solid #38bdf8; }
+    .pillar-card.pillar-why  { border-top: 3px solid #fbbf24; }
+    .pillar-card.pillar-how  { border-top: 3px solid #34d399; }
+    .pillar-head {
+      font-family: var(--font-ar-badge); font-size: 0.96rem; font-weight: 700;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .live-starter-example {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .token-block { cursor: pointer; transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s; }
+    .token-block.dimmed { opacity: 0.35; }
+    .token-block.active-focus { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(255, 255, 255, 0.14); }
+    .svg-arrow-group { transition: opacity 0.2s ease; }
+    .svg-arrow-group.dimmed { opacity: 0.16; }
+    .stage-collapsible { margin-bottom: 16px; }
+    .stage-collapsible > summary {
+      list-style: none; cursor: pointer; font-family: var(--font-ar-badge);
+      background: rgba(16, 185, 129, 0.12); border: 1px solid var(--border-emerald);
+      color: var(--emerald-light); padding: 10px 16px; border-radius: 14px;
+      font-weight: 700; font-size: 0.96rem; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stage-collapsible > summary::-webkit-details-marker { display: none; }
+    .lesson-title-group { max-width: 780px; }
+    .lesson-title-group h2 {
+      font-size: 1.75rem; font-weight: 800; color: #ffffff; line-height: 1.35; letter-spacing: -0.3px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .focal-question-box {
+      margin-top: 8px; padding: 8px 14px; border-radius: 12px; background: rgba(16, 185, 129, 0.1);
+      border-right: 3px solid var(--emerald-light); color: #d1fae5; font-size: 0.98rem; font-weight: 600; line-height: 1.65;
+    }
+    #lessonModeBadge { display: none !important; }
+
+    .legend-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; background: rgba(4, 15, 11, 0.65); padding: 10px 14px;
+      border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 20px; align-items: center;
+    }
+    .legend-title { font-size: 0.84rem; color: var(--text-secondary); font-weight: 700; margin-left: 6px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; padding: 3px 11px; border-radius: 9px; font-weight: 700; }
+    .leg-subj { background: var(--c-subj-bg); color: var(--c-subj); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .leg-aux  { background: var(--c-aux-bg);  color: var(--c-aux);  border: 1px solid rgba(251, 191, 36, 0.35); }
+    .leg-verb { background: var(--c-verb-bg); color: var(--c-verb); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .leg-obj  { background: var(--c-obj-bg);  color: var(--c-obj);  border: 1px solid rgba(192, 132, 252, 0.35); }
+    .leg-prep { background: var(--c-prep-bg); color: var(--c-prep); border: 1px solid rgba(251, 113, 133, 0.35); }
+
+    .slide-nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .slide-tab {
+      flex: 1; min-width: 145px; background: rgba(5, 20, 15, 0.7); border: 1px solid var(--border-emerald);
+      border-radius: 14px; padding: 10px 14px; color: var(--text-secondary); cursor: pointer; display: flex;
+      align-items: center; gap: 9px; font-size: 0.92rem; font-weight: 700; transition: all 0.2s; text-align: right;
+    }
+    .slide-tab:hover { border-color: var(--emerald-light); background: rgba(16, 185, 129, 0.14); }
+    .slide-tab.active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.22)); border-color: var(--emerald-light); color: #fff; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2); }
+    .slide-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-family: var(--font-en); flex-shrink: 0; }
+    .slide-tab.active .slide-num { background: var(--emerald-light); color: #03150e; font-weight: 800; }
+
+    .slide-stage { min-height: 360px; animation: fadeSlide 0.3s ease; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .section-box { background: rgba(5, 20, 15, 0.65); border: 1px solid var(--border-emerald); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .section-box h3 { font-size: 1.15rem; color: var(--emerald-light); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .golden-rule-box { background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(16, 185, 129, 0.12)); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+    .golden-rule-box h4 { color: #fde68a; font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+
+    .anatomy-card { background: rgba(3, 13, 10, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; padding: 20px; margin-bottom: 20px; }
+    .anatomy-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .anatomy-label { font-family: var(--font-ar-badge); font-weight: 700; color: #fde68a; font-size: 1.02rem; }
+    .svg-board-container { width: 100%; overflow-x: auto; padding: 10px 0; direction: ltr; }
+    .tokens-row { display: flex; justify-content: center; align-items: stretch; gap: 14px; min-width: max-content; padding: 8px 16px; direction: ltr; }
+    .token-block { border-radius: 14px; padding: 12px 18px; text-align: center; min-width: 120px; position: relative; border: 2px solid transparent; transition: transform 0.2s; }
+    .token-block:hover { transform: translateY(-3px); }
+    .token-word { font-family: var(--font-en); font-size: 1.28rem; font-weight: 400; color: #fff; margin-bottom: 6px; direction: ltr; }
+    .token-role { font-family: var(--font-ar-badge); font-size: 0.85rem; font-weight: 700; padding: 2px 10px; border-radius: 7px; background: rgba(0, 0, 0, 0.38); direction: rtl; }
+    .token-note { font-family: var(--font-ar-main); font-size: 0.78rem; margin-top: 6px; opacity: 0.92; direction: rtl; }
+    .role-subj { background: var(--c-subj-bg); border-color: var(--c-subj); color: var(--c-subj); }
+    .role-aux  { background: var(--c-aux-bg);  border-color: var(--c-aux);  color: var(--c-aux); }
+    .role-verb { background: var(--c-verb-bg); border-color: var(--c-verb); color: var(--c-verb); }
+    .role-obj  { background: var(--c-obj-bg);  border-color: var(--c-obj);  color: var(--c-obj); }
+    .role-prep { background: var(--c-prep-bg); border-color: var(--c-prep); color: var(--c-prep); }
+
+    .tree-wrapper { display: flex; flex-direction: column; align-items: center; padding: 10px 0; }
+    .tree-root { font-family: var(--font-ar-badge); background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.22)); border: 2px solid var(--emerald-light); color: #fff; padding: 12px 26px; border-radius: 16px; font-weight: 800; font-size: 1.12rem; text-align: center; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.2); position: relative; }
+    .tree-trunk { width: 3px; height: 26px; background: var(--emerald-light); }
+    .tree-branches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; width: 100%; position: relative; padding-top: 16px; border-top: 3px solid rgba(52, 211, 153, 0.45); }
+    .tree-branch-card { background: rgba(4, 16, 12, 0.85); border: 1px solid var(--border-emerald); border-radius: 16px; padding: 16px; position: relative; transition: all 0.25s; }
+    .tree-branch-card::before { content: ''; position: absolute; top: -19px; left: 50%; transform: translateX(-50%); width: 3px; height: 16px; background: var(--emerald-light); }
+    .tree-branch-card:hover { border-color: #fbbf24; transform: translateY(-2px); }
+    .branch-badge { display: inline-block; background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); padding: 3px 12px; border-radius: 99px; font-size: 0.88rem; font-weight: 700; margin-bottom: 10px; }
+    .branch-formula { font-family: var(--font-en); direction: ltr; background: rgba(255, 255, 255, 0.06); padding: 8px 12px; border-radius: 10px; color: #38bdf8; margin-bottom: 10px; text-align: center; font-size: 0.98rem; }
+
+    .example-card { background: rgba(4, 16, 12, 0.75); border: 1px solid var(--border-emerald); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .example-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .colored-sentence { font-family: var(--font-en); direction: ltr; font-size: 1.18rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .w-pill { padding: 3px 10px; border-radius: 8px; border: 1px solid transparent; }
+    .speak-btn { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--border-bright); color: var(--emerald-light); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; transition: 0.2s; flex-shrink: 0; }
+    .speak-btn:hover { background: var(--emerald-main); color: #03150e; }
+    .mistake-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+    @media (max-width: 750px) { .mistake-grid { grid-template-columns: 1fr; } }
+    .mistake-wrong { background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.32); border-radius: 14px; padding: 14px; }
+    .mistake-right { background: var(--c-verb-bg); border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 14px; padding: 14px; }
+
+    .slide-footer-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-emerald); }
+    .quiz-option-btn { width: 100%; text-align: left; direction: ltr; font-family: var(--font-en); background: rgba(6, 24, 18, 0.85); border: 1px solid var(--border-emerald); color: #fff; padding: 12px 16px; border-radius: 12px; margin-bottom: 9px; font-size: 1rem; cursor: pointer; transition: 0.2s; display: flex; justify-content: space-between; align-items: center; }
+    .quiz-option-btn:hover:not(:disabled) { border-color: var(--emerald-light); background: rgba(16, 185, 129, 0.16); }
+    .quiz-option-btn.correct { background: rgba(16, 185, 129, 0.28); border-color: #34d399; color: #ecfdf5; }
+    .quiz-option-btn.wrong { background: rgba(248, 113, 113, 0.25); border-color: #f87171; color: #fee2e2; }
+
+    .followup-box { margin-top: 24px; background: linear-gradient(135deg, rgba(11, 38, 29, 0.9), rgba(7, 29, 38, 0.85)); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 20px; padding: 20px; }
+    .followup-box h4 { font-family: var(--font-ar-badge); color: #bae6fd; font-size: 1.12rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .followup-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
+    .followup-card-btn { font-family: var(--font-ar-badge); background: rgba(4, 16, 12, 0.8); border: 1px solid var(--border-emerald); border-radius: 14px; padding: 12px 14px; color: #fff; text-align: right; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 4px; }
+    .followup-card-btn:hover, .followup-card-btn.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.16); transform: translateY(-2px); }
+    .followup-card-btn span.f-title { font-weight: 800; font-size: 0.96rem; color: #e0f2fe; }
+    .followup-card-btn span.f-desc { font-family: var(--font-ar-main); font-size: 0.8rem; color: var(--text-secondary); }
+    .followup-drawer { background: rgba(3, 12, 9, 0.85); border: 1px solid var(--border-emerald); border-radius: 14px; padding: 16px; margin-top: 12px; display: none; }
+    .followup-drawer.open { display: block; animation: fadeSlide 0.25s ease; }
+
+    .extra-note-card { background: linear-gradient(135deg, rgba(13, 45, 58, 0.88), rgba(16, 52, 44, 0.85)); border: 1px solid rgba(103, 232, 249, 0.35); border-right: 4px solid #38bdf8; border-radius: 16px; padding: 16px 18px; margin-top: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+    .extra-note-card:nth-child(even) { background: linear-gradient(135deg, rgba(36, 26, 64, 0.82), rgba(13, 45, 58, 0.85)); border-color: rgba(192, 132, 252, 0.38); border-right-color: #c084fc; }
+    .extra-note-card h5 { font-family: var(--font-ar-badge); color: #7dd3fc; font-size: 1rem; font-weight: 500; margin-bottom: 8px; }
+    .extra-note-card:nth-child(even) h5 { color: #d8b4fe; }
+    .extra-note-card p { color: #f0fdfa; line-height: 1.85; }
+    .extra-note-card .en-chip { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.5); color: #fef3c7; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 10, 7, 0.82); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #071f17; border: 1px solid var(--border-bright); border-radius: 22px; max-width: 680px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65); }
+    .modal-head { padding: 16px 22px; background: rgba(16, 185, 129, 0.12); border-bottom: 1px solid var(--border-emerald); display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .saved-item-card { background: rgba(4, 15, 11, 0.85); border: 1px solid var(--border-emerald); border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: #06281e; border: 1px solid var(--emerald-light); color: #fff; padding: 10px 22px; border-radius: 99px; font-family: var(--font-ar-badge); font-weight: 700; font-size: 0.94rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); transition: transform 0.3s ease; z-index: 2000; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .followup-structured-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+    .followup-mini-card { background: rgba(4, 15, 11, 0.72); border: 1px solid rgba(103, 232, 249, 0.25); border-radius: 12px; padding: 10px 14px; }
+    .followup-mini-card.verdict { border-right: 3px solid #34d399; }
+    .followup-mini-card.diff    { border-right: 3px solid #38bdf8; }
+    .followup-mini-card.test    { border-right: 3px solid #fbbf24; }
+    .followup-mini-label { font-family: var(--font-ar-badge); font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 4px; }
+
+    .recipe-panel {
+      background: rgba(4, 16, 12, 0.82); border: 1px solid rgba(52, 211, 153, 0.35);
+      border-top: 3px solid #34d399; border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .recipe-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .recipe-title { font-family: var(--font-ar-badge); font-size: 0.98rem; font-weight: 700; color: #6ee7b7; }
+    .recipe-type-pill {
+      font-family: var(--font-ar-badge); font-size: 0.78rem; padding: 3px 10px;
+      border-radius: 999px; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35); color: #a7f3d0;
+    }
+    .recipe-steps-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }
+    .recipe-step-card {
+      position: relative; border-radius: 13px; padding: 11px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(6, 24, 18, 0.9);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .recipe-step-card.is-optional { border-style: dashed; opacity: 0.92; }
+    .recipe-step-card.step-subj { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.08); }
+    .recipe-step-card.step-aux  { border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.08); }
+    .recipe-step-card.step-verb { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.09); }
+    .recipe-step-card.step-obj  { border-color: rgba(192, 132, 252, 0.55); background: rgba(192, 132, 252, 0.08); }
+    .recipe-step-card.step-prep { border-color: rgba(251, 113, 133, 0.55); background: rgba(251, 113, 133, 0.08); }
+    .recipe-step-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .recipe-step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 8px; font-weight: 800; font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+    }
+    .recipe-opt-tag {
+      font-family: var(--font-ar-badge); font-size: 0.72rem; padding: 2px 7px;
+      border-radius: 6px; background: rgba(251, 191, 36, 0.16);
+      border: 1px dashed rgba(251, 191, 36, 0.5); color: #fde68a;
+    }
+    .recipe-req-tag {
+      font-family: var(--font-ar-badge); font-size: 0.72rem; padding: 2px 7px;
+      border-radius: 6px; background: rgba(52, 211, 153, 0.14); color: #6ee7b7;
+    }
+    .recipe-step-text { font-size: 0.9rem; font-weight: 600; color: #f8fafc; line-height: 1.45; }
+    .recipe-two-blocks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
+    .recipe-clause-box {
+      background: rgba(6, 22, 17, 0.85); border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .recipe-clause-title { font-family: var(--font-ar-badge); font-size: 0.84rem; font-weight: 700; color: #7dd3fc; }
+    .recipe-comma-pill {
+      align-self: center; padding: 8px 12px; border-radius: 12px;
+      background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a; font-weight: 800; font-size: 0.95rem; text-align: center;
+    }
+    .student-drill-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .student-drill-title { font-family: var(--font-ar-badge); font-size: 0.85rem; font-weight: 700; color: #fde68a; margin-bottom: 8px; display: block; }
+    .drill-steps-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+    .drill-chip {
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 11px; padding: 9px 12px; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px; cursor: pointer;
+    }
+    @media (max-width: 820px) {
+      .recipe-two-blocks { grid-template-columns: 1fr; }
+      .recipe-comma-pill { width: fit-content; margin: 0 auto; }
+    }
+    .drill-spoiler { filter: blur(6px); user-select: none; transition: filter 0.25s ease; cursor: pointer; }
+    .drill-chip.revealed .drill-spoiler { filter: none; user-select: text; cursor: default; }
+    .drill-reveal-hint {
+      font-family: var(--font-ar-badge); font-size: 0.74rem; color: #fde68a;
+      background: rgba(251, 191, 36, 0.14); border: 1px dashed rgba(251, 191, 36, 0.45);
+      padding: 2px 8px; border-radius: 6px; cursor: pointer; display: inline-block; margin-top: 4px;
+    }
+    .drill-chip.revealed .drill-reveal-hint { display: none; }
+
+    /* --- 1. شارة اسم القاعدة الرسمي والكلمات المفتاحية --- */
+    .rule-identity-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .rule-id-pill {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45); color: #e0f2fe;
+      padding: 4px 12px; border-radius: 999px; font-family: var(--font-ar-badge);
+      font-size: 0.86rem; font-weight: 700;
+    }
+    .mini-speak-btn {
+      background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(125, 211, 252, 0.5);
+      color: #fff; width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: 0.2s;
+    }
+    .mini-speak-btn:hover { background: #0ea5e9; transform: scale(1.08); }
+    .signal-words-wrap {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .signal-chip {
+      background: rgba(251, 191, 36, 0.16); color: #fef3c7; border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 1px 8px; border-radius: 6px; font-size: 0.8rem;
+    }
+
+    /* --- 2. وضع عرض السبورة الصافي (Projector Focus Mode) --- */
+    body.projector-mode .app-header,
+    body.projector-mode #aiCurtain,
+    body.projector-mode .built-by-footer { display: none !important; }
+    body.projector-mode .container { max-width: 1420px; padding-top: 10px; }
+    body.projector-mode .board-card { border-color: rgba(52, 211, 153, 0.45); box-shadow: 0 0 40px rgba(16, 185, 129, 0.14); }
+    body.projector-mode .recipe-step-text,
+    body.projector-mode .pillar-card p { font-size: 1.06rem !important; }
+
+    /* --- 3. ورشة تركيب الجملة التفاعلية للمتعلم --- */
+    .mini-builder-box {
+      margin-top: 12px; padding: 13px 14px; border-radius: 14px;
+      background: rgba(7, 29, 38, 0.65); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .builder-slots-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; margin: 10px 0;
+    }
+    .builder-slot {
+      border-radius: 11px; padding: 8px 10px; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(4, 15, 11, 0.85); display: flex; flex-direction: column; gap: 5px;
+    }
+    .builder-slot.slot-subj { border-color: rgba(56, 189, 248, 0.5); }
+    .builder-slot.slot-aux  { border-color: rgba(251, 191, 36, 0.5); }
+    .builder-slot.slot-verb { border-color: rgba(52, 211, 153, 0.5); }
+    .builder-slot.slot-obj  { border-color: rgba(192, 132, 252, 0.5); border-style: dashed; }
+    .builder-slot.slot-prep { border-color: rgba(251, 113, 133, 0.5); border-style: dashed; }
+    .builder-slot-label {
+      font-family: var(--font-ar-badge); font-size: 0.78rem; font-weight: 700; color: #bae6fd;
+    }
+    .builder-slot-select {
+      width: 100%; font-family: var(--font-en); direction: ltr; font-size: 0.92rem;
+      padding: 6px 8px; border-radius: 8px; background: rgba(10, 36, 27, 0.95);
+      border: 1px solid rgba(52, 211, 153, 0.35); color: #fff; cursor: pointer;
+    }
+    .builder-output-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 12px; padding: 10px 14px;
+    }
+
+    /* --- 4. محوّل الصيغ الثلاث (إثبات • نفي • سؤال) --- */
+    .forms-triad-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px;
+    }
+    .form-triad-card {
+      background: rgba(4, 16, 12, 0.8); border: 1px solid var(--border-emerald);
+      border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .form-triad-card.f-aff { border-top: 3px solid #34d399; }
+    .form-triad-card.f-neg { border-top: 3px solid #f87171; }
+    .form-triad-card.f-que { border-top: 3px solid #38bdf8; }
+
+    /* --- 5. مصفوفة الضمائر الذكية (المفرد مقابل الجمع) --- */
+    .pronoun-matrix-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .pronoun-matrix-grid { grid-template-columns: 1fr; } }
+    .pronoun-group-card {
+      background: rgba(4, 16, 12, 0.82); border-radius: 14px; padding: 13px 15px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .pronoun-group-card.pg-plural { border-color: rgba(251, 191, 36, 0.38); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header class="app-header">
+    <div class="brand-area">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="14" rx="3"></rect>
+          <path d="M7 9h6"></path>
+          <path d="M7 13h10"></path>
+          <path d="M9 21h6"></path>
+          <path d="M12 18v3"></path>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>غرفة القواعد</h1>
+        <p>السبورة البصرية المركّزة لتفكيك القواعد </p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="voice-control-box" title="اختر صوت النطق الإنجليزي من متصفحك وجرّب عينته">
+        <label for="voiceSelect">🔊 الصوت:</label>
+        <select id="voiceSelect" class="voice-select"></select>
+        <button id="speedBtn" class="speed-btn" onclick="toggleSpeechRate()" title="تبديل سرعة النطق">1.0x</button>
+        <button type="button" class="sample-voice-btn" onclick="playVoiceSample()" title="استماع لعينة صوتية">🎧 عينة</button>
+      </div>
+      <button class="btn" onclick="openLibraryModal()">📚 مكتبتي (<span id="savedCountBadge">0</span>)</button>
+      <a href="https://naifwork.github.io/Elap/" class="btn btn-sky" style="text-decoration:none;" title="العودة إلى معمل اللغة الإنجليزية التفاعلي">🏠 المعمل الرئيسي</a>
+    </div>
+  </header>
+
+  <section id="aiCurtain" class="curtain-wrapper">
+    <div class="curtain-header" onclick="toggleCurtain()">
+      <div class="curtain-header-title">
+        <span>✨ استوديو توليد القواعد والمعضلات بالذكاء الاصطناعي</span>
+        <span id="curtainHintBadge" class="ar-badge-font" style="font-size:0.8rem; background:rgba(16,185,129,0.2); padding:2px 11px; border-radius:99px; color:#a7f3d0;">اضغط لفتح الستارة وشرح قاعدة جديدة</span>
+      </div>
+      <span id="curtainArrow" style="font-size:1.1rem; color:var(--emerald-light);">▼</span>
+    </div>
+    <div class="curtain-body">
+      <div class="studio-grid">
+        <div class="studio-box">
+          <span class="studio-step-badge">الخطوة 1: حدد طلبك وانسخ البرومبت</span>
+          <div id="explanationModeSection">
+            <label style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-bottom:6px;">نوع الشرح المطلوب:</label>
+            <div class="mode-pills">
+              <div class="pill-option active" data-mode="dilemma" onclick="selectMode('dilemma', this)">🧠 حل معضلة / ليش كذا؟</div>
+              <div class="pill-option" data-mode="rule" onclick="selectMode('rule', this)">📐 شرح قاعدة متكاملة</div>
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-bottom:6px;">مستوى التفصيل:</label>
+            <div class="depth-pills">
+              <div class="pill-option active" data-depth="zero" onclick="selectDepth('zero', this)">🌱 من الصفر (مبسط جداً)</div>
+              <div class="pill-option" data-depth="medium" onclick="selectDepth('medium', this)">🌿 متوسط ومتوازن</div>
+              <div class="pill-option" data-depth="deep" onclick="selectDepth('deep', this)">🌳 متعمق وشامل</div>
+            </div>
+          </div>
+          <div>
+            <label for="topicInput" style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-bottom:6px;">اكتب سؤالك، معضلتك، أو اسم القاعدة (اختياري إذا أرفقت صورة):</label>
+            <input type="text" id="topicInput" style="width:100%;" placeholder="مثال: ليش Mohammed is a teacher مافيها فعل، بينما Mohammed is drinking فيها فعلين؟" />
+          </div>
+          <div style="background:rgba(16,185,129,0.08); border:1px solid var(--border-emerald); border-radius:12px; padding:10px 12px;">
+            <label style="display:flex; align-items:center; gap:9px; cursor:pointer; font-size:0.88rem; color:#ecfdf5;">
+              <input type="checkbox" id="attachWithPromptCheckbox" onchange="handleAttachWithPromptToggle(this.checked)" style="width:17px; height:17px; accent-color:#10b981; cursor:pointer;" />
+              <span>✔ سأرفق صورة مع البرومبت في الذكاء الاصطناعي (إخفاء نوع الشرح)</span>
+            </label>
+            <div id="promptAttachedImageStatus" style="margin-top:6px; font-size:0.82rem; color:#a7f3d0;">غير مفعّل — ارفع الصورة مباشرة في محادثة الذكاء الاصطناعي بعد نسخ البرومبت.</div>
+          </div>
+          <div class="presets-row">
+            <span style="font-size:0.8rem; color:var(--text-muted);">أمثلة سريعة:</span>
+            <button type="button" class="preset-chip" onclick="setPreset('dilemma', 'ليش نقول Mohammed is a teacher بدون فعل، ونقول Mohammed is drinking water بفعلين؟')">معضلة is مع الاسم والفعل</button>
+            <button type="button" class="preset-chip" onclick="setPreset('dilemma', 'ليش نضيف s للفعل مع He و She في المضارع ولا نضيفها مع I و They؟')">لغز حرف s</button>
+            <button type="button" class="preset-chip" onclick="setPreset('rule', 'المضارع التام Present Perfect والفرق بين since و for')">Present Perfect</button>
+            <button type="button" class="preset-chip" onclick="setPreset('dilemma', 'متى أستخدم a و an و the ومتى أترك الكلمة بدون أداة؟')">أدوات التعريف a/an/the</button>
+          </div>
+          <button type="button" class="btn btn-amber" style="justify-content:center; margin-top:4px;" onclick="copyPromptToClipboard()">📋 نسخ البرومبت الهندسي للذكاء الاصطناعي</button>
+        </div>
+        <div class="studio-box">
+          <span class="studio-step-badge">الخطوة 2: الصق كود JSON القادم من الذكاء الاصطناعي</span>
+          <textarea id="jsonInput" class="json-textarea" placeholder='الصق رد الذكاء الاصطناعي هنا مباشرة (حتى لو كان معه كلام زائد أو علامات ```json، سيقوم النظام بتنظيفه واستخراجه تلقائياً)...'></textarea>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="flex:1; justify-content:center;" onclick="parseAndRenderUserJson()">🚀 اعرض الشرح البصري الآن</button>
+            <button type="button" class="btn" onclick="document.getElementById('jsonInput').value=''" title="مسح الصندوق">🗑️ مسح</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="board-card" id="mainBoard">
+    <div id="multiLessonSwitcher" class="multi-lesson-bar" style="display:none;"></div>
+    <div class="lesson-top-bar">
+      <div class="lesson-title-group">
+        <div id="ruleIdentityBar" class="rule-identity-bar">
+          <span class="rule-id-pill">
+            <span>📘 القاعدة:</span>
+            <strong id="ruleNameEnText" class="en-text">Verb to Be (is) &amp; Present Continuous</strong>
+            <span style="opacity:0.55;">•</span>
+            <span id="ruleNameArText">فعل الكينونة والمضارع المستمر</span>
+            <button type="button" class="mini-speak-btn" onclick="speakEnglish(currentLesson.ruleNameEn || currentLesson.title)" title="استمع لاسم القاعدة">🔊</button>
+          </span>
+          <div id="signalWordsWrap" class="signal-words-wrap" style="display:none;"></div>
+        </div>
+        <h2>
+          <span id="lessonTitle">معضلة الفعل الرابط والمساعد (is)</span>
+          <span id="lessonModeBadge" class="mode-tag" style="display:none;">حل معضلة منطقية</span>
+        </h2>
+        <p id="lessonSubtitle" class="focal-question-box">
+          لماذا نضع <bdi dir="ltr" class="en-chip">is</bdi> في جملة بلا حركة، ثم نضعها مرة أخرى بجانب فعل متحرك؟
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sky" id="projectorModeBtn" onclick="toggleProjectorMode()">🖥️ وضع السبورة</button>
+        <button class="btn" id="toggleAllViewBtn" onclick="toggleShowAllMode()">👁️ عرض كل الشرائح معاً</button>
+        <button class="btn" onclick="saveCurrentLesson()">💾 حفظ في مكتبتي</button>
+      </div>
+    </div>
+
+    <div class="legend-bar" id="legendBar">
+      <span class="legend-title">🎨 دليل الألوان البصري:</span>
+      <span class="legend-item leg-subj">🟦 الفاعل</span>
+      <span class="legend-item leg-aux">🟨 ربط / زمن</span>
+      <span class="legend-item leg-verb">🟩 الفعل الأساسي</span>
+      <span class="legend-item leg-obj">🟪 الوصف / المفعول</span>
+      <span class="legend-item leg-prep">🟥 إضافة / زمان</span>
+    </div>
+
+    <div class="slide-nav-tabs" id="slideTabs"></div>
+    <div class="slide-stage" id="slideStage"></div>
+
+    <div class="slide-footer-controls" id="slideFooter">
+      <button class="btn" id="prevSlideBtn" onclick="changeSlide(-1)">➡️ الشريحة السابقة</button>
+      <span id="slideCounterText" class="ar-badge-font" style="color:var(--text-secondary); font-size:0.95rem; font-weight:700;">شريحة 1 من 4</span>
+      <div id="nextOrQuizContainer">
+        <button class="btn btn-primary" id="nextSlideBtn" onclick="changeSlide(1)">الشريحة التالية ⬅️</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="libraryModal" onclick="if(event.target===this) closeLibraryModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="ar-badge-font" style="color:#fff; font-size:1.18rem;">📚 مكتبة القواعد والمعضلات المحفوظة محلياً</h3>
+      <button class="btn" style="padding:4px 10px;" onclick="closeLibraryModal()">✕</button>
+    </div>
+    <div class="modal-body" id="libraryListContainer"></div>
+  </div>
+</div>
+
+<footer class="built-by-footer"> • <strong>Built by Naif</strong></footer>
+<div id="toast" class="toast"></div>
+
+<script>
+  const DEFAULT_LESSON = {
+    id: "default-is-dilemma", mode: "dilemma",
+    ruleNameEn: "Verb to Be (is) & Present Continuous",
+    ruleNameAr: "فعل الكينونة (is) والمضارع المستمر",
+    signalWords: ["now", "at the moment", "look!", "listen!", "today"],
+    title: "لغز كلمة [is]: جسر ربط أم فعل مساعد؟",
+    subtitle: "لماذا نقول [Mohammed is a teacher] ثم نقول [Mohammed is drinking water]؟",
+    essence: {
+      whatIsIt: "كلمة [is] هي أحد أفعال الكينونة [Verb to Be] وتأتي مع الفاعل المفرد مثل [He / She / It / Mohammed].",
+      whyLogic: "اللغة الإنجليزية تمنع وجود جملة بدون فعل؛ فإذا ترجمت (محمد معلم) حرفياً بلا فعل رفضتها القاعدة، فتأتي [is] كجسر يربط الاسم بصفته، أما مع الفعل المستمر فتساعده لتحديد الزمن الحاضر.",
+      howToApply: "انظر للكلمة بعد [is]: إذا كانت اسماً أو صفة فهي فعل ربط وحيد، وإذا كانت فعلاً ينتهي بـ [ing] فهي فعل مساعد للزمن الآن.",
+      recipe: {
+        type: "linear",
+        title: "3️⃣ طريقة كتابة الجملة (خطوات التطبيق)",
+        steps: [
+          { num: "1", role: "subj", label: "اسم مفرد أو ضمير [He / She / It]", optional: false },
+          { num: "2", role: "aux", label: "فعل مساعد أو ربط [is]", optional: false },
+          { num: "3", role: "verb", label: "فعل + [ing] (أو اسم/صفة للوصف)", optional: false },
+          { num: "4", role: "obj", label: "مفعول به", optional: true, optNote: "قابل للحذف" },
+          { num: "5", role: "prep", label: "مكان أو زمان مع حرف جر", optional: true, optNote: "إضافة اختيارية" }
+        ],
+        studentDrills: [
+          { stage: "1. الجملة الأساسية", en: "Mohammed is drinking.", ar: "مكتملة وصحيحة بدون مفعول به" },
+          { stage: "2. + مفعول به", en: "Mohammed is drinking water.", ar: "أضفنا المفعول به [water]" },
+          { stage: "3. + مكان / زمان", en: "Mohammed is drinking water in class.", ar: "أضفنا المكان مع حرف الجر" }
+        ],
+        builder: {
+          slots: [
+            { label: "1. الفاعل (مفرد)", role: "subj", options: ["Mohammed", "He", "She", "The student"] },
+            { label: "2. الفعل المساعد", role: "aux", options: ["is"] },
+            { label: "3. الفعل + ing", role: "verb", options: ["drinking", "reading", "writing", "playing"] },
+            { label: "4. مفعول به (اختياري)", role: "obj", optional: true, options: ["", "water", "a book", "the lesson", "football"] },
+            { label: "5. مكان (اختياري)", role: "prep", optional: true, options: ["", "in class", "at home", "in the library"] }
+          ]
+        }
+      },
+      quickExampleEn: "Mohammed is a teacher. / Mohammed is drinking water.",
+      quickExampleAr: "الأولى بلا حركة فـ [is] جسر ربط، والثانية بحركة مستمرة فـ [is] تحدد الزمن الحاضر.",
+      goldenRule: "بلا حركة: [is] فعل ربط وحيد. مع فعل ينتهي بـ [ing]: [is] فعل مساعد للزمن الحاضر."
+    },
+    tree: {
+      pronounMatrix: {
+        singularLabel: "المفرد الغائب [He / She / It / Mohammed]",
+        singularForm: "is",
+        singularNote: "تأخذ [is] دائماً في الوصف والمضارع المستمر",
+        pluralLabel: "المتكلم والجمع [I / You / We / They]",
+        pluralForm: "am (مع I) / are (مع الجمع)",
+        pluralNote: "لا نستخدم [is] مع هذه المجموعة أبداً"
+      },
+      rootTitle: "متى تستخدم [is] مع الفاعل المفرد؟",
+      branches: [
+        { badge: "المسار 1: جملة وصفية (بلا حركة)", formula: "Subject + is + Noun / Adjective", explanation: "لوصف الاسم أو المهنة أو المكان دون أي فعل حركي.", exampleEn: "Mohammed is a teacher.", exampleAr: "محمدٌ معلمٌ ([is] هنا فعل ربط)." },
+        { badge: "المسار 2: حدث مستمر الآن", formula: "Subject + is + Verb-ing", explanation: "للتعبير عن فعل حركي يحدث لحظة الكلام.", exampleEn: "Mohammed is drinking water.", exampleAr: "محمدٌ يشربُ الماء الآن ([is] تحدد الزمن الحاضر)." }
+      ]
+    },
+    forms: {
+      affirmative: { en: "Mohammed is drinking water.", ar: "جملة مثبتة: الفاعل المفرد ثم [is] ثم الفعل + [ing]." },
+      negative: { en: "Mohammed is not drinking water.", ar: "للنفي: نضع [not] بعد [is] مباشرة دون تغيير الفعل." },
+      question: { en: "Is Mohammed drinking water?", ar: "للسؤال: نقدّم [Is] في البداية ونضع علامة استفهام." }
+    },
+    anatomyDiagrams: [
+      {
+        label: "1. جملة وصفية: [is] تعمل كجسر ربط",
+        tokens: [
+          { word: "Mohammed", role: "subj", roleLabel: "الفاعل", subNote: "مفرد" },
+          { word: "is", role: "aux", roleLabel: "فعل ربط", subNote: "يسد فراغ الفعل" },
+          { word: "a teacher", role: "obj", roleLabel: "الوصف / الخبر", subNote: "اسم بلا حركة" }
+        ],
+        arrows: [ { from: 1, to: 0, label: "يطابق المفرد", color: "#fbbf24" }, { from: 1, to: 2, label: "يربط الفاعل بالخبر", color: "#c084fc" } ]
+      },
+      {
+        label: "2. جملة حركية: [is] تساعد الفعل [drinking]",
+        tokens: [
+          { word: "Mohammed", role: "subj", roleLabel: "الفاعل", subNote: "من يقوم بالفعل" },
+          { word: "is", role: "aux", roleLabel: "فعل مساعد", subNote: "الزمن: الآن" },
+          { word: "drinking", role: "verb", roleLabel: "الفعل الأساسي", subNote: "الحدث المستمر" },
+          { word: "water", role: "obj", roleLabel: "المفعول به", subNote: "ما وقع عليه الفعل" }
+        ],
+        arrows: [ { from: 1, to: 2, label: "يحدد الزمن الحاضر", color: "#34d399" } ]
+      }
+    ],
+    examples: [
+      { parts: [ { text: "Sara", role: "subj" }, { text: "is", role: "aux" }, { text: "happy today.", role: "obj" } ], arabic: "سارة سعيدة اليوم.", why: "[happy] صفة بلا حركة، فجاءت [is] كفعل ربط." },
+      { parts: [ { text: "Sara", role: "subj" }, { text: "is", role: "aux" }, { text: "reading", role: "verb" }, { text: "a book.", role: "obj" } ], arabic: "سارة تقرأ كتاباً الآن.", why: "[reading] حركة مستمرة، فجاءت [is] كفعل مساعد للزمن الحاضر." }
+    ],
+    mistakes: [
+      { wrong: "Mohammed a teacher.", right: "Mohammed is a teacher.", reason: "ترجمة حرفية من العربية؛ الجملة الإنجليزية لا تصح بدون فعل [is]." },
+      { wrong: "Mohammed drinking water.", right: "Mohammed is drinking water.", reason: "الفعل المنتهي بـ [ing] يحتاج [is] قبله ليحدد الزمن الحاضر." }
+    ],
+    quiz: [
+      { question: "أكمل الجملة الوصفية: Ali ___ a smart student.", options: ["is", "drinking", "is be", "no word needed"], correctIndex: 0, explanation: "لأن [a smart student] اسم/وصف ولا يوجد فعل حركي، نحتاج فعل الربط [is]." },
+      { question: "ما وظيفة كلمة [is] في جملة: [She is cooking dinner]؟", options: ["هي الفعل الحركي الأساسي", "فعل مساعد يحدد أن الطبخ يحدث الآن", "مفعول به", "حرف جر"], correctIndex: 1, explanation: "الفعل الحركي الأساسي هو [cooking]، أما [is] فوظيفتها فعل مساعد يحدد الزمن المضارع المستمر." }
+    ],
+    extraNotes: []
+  };
+
+  let currentLesson = JSON.parse(JSON.stringify(DEFAULT_LESSON));
+  let currentSlide = 0;
+  let showAllSlides = false;
+  let selectedMode = "dilemma";
+  let selectedDepth = "zero";
+  let speechRate = 1.0;
+  let availableVoices = [];
+  let quizAnswers = {};
+  let activeFollowupType = null;
+  const STORAGE_KEY = "naif_grammar_room_library_v2";
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const all = window.speechSynthesis.getVoices();
+    const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    availableVoices = enVoices.length ? enVoices : all;
+    const select = document.getElementById("voiceSelect");
+    const prevVal = select.value;
+    select.innerHTML = "";
+    if (!availableVoices.length) { const opt = document.createElement("option"); opt.textContent = "Default Browser Voice"; select.appendChild(opt); return; }
+    availableVoices.forEach((voice, idx) => {
+      const opt = document.createElement("option"); opt.value = idx; opt.textContent = `${voice.name} (${voice.lang})`;
+      if (voice.name.includes("Google US English") || voice.name.includes("Natural") || voice.default) opt.selected = true;
+      select.appendChild(opt);
+    });
+    if (prevVal && select.options[prevVal]) select.value = prevVal;
+  }
+  if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+  function toggleSpeechRate() {
+    const rates = [1.0, 0.8, 0.65];
+    const nextIdx = (rates.indexOf(speechRate) + 1) % rates.length;
+    speechRate = rates[nextIdx];
+    document.getElementById("speedBtn").textContent = speechRate + "x";
+    showToast(`سرعة النطق: ${speechRate}x`);
+  }
+
+  function speakEnglish(text) {
+    if (!("speechSynthesis" in window)) { showToast("متصفحك لا يدعم النطق الصوتي."); return; }
+    window.speechSynthesis.cancel();
+    const cleanText = String(text || "").replace(/\[|\]/g, "");
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    const select = document.getElementById("voiceSelect");
+    const chosen = availableVoices[select.value];
+    if (chosen) utter.voice = chosen;
+    utter.lang = chosen ? chosen.lang : "en-US";
+    utter.rate = speechRate;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function playVoiceSample() { speakEnglish("Welcome to the Grammar Room! Let's master English step by step."); showToast("🎧 جاري تشغيل العينة الصوتية..."); }
+
+  function formatBidiText(str) {
+    if (!str) return "";
+    let safe = String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    safe = safe.replace(/\[([^\]]+)\]/g, (_, inner) => `<bdi dir="ltr" class="en-chip">${inner}</bdi>`);
+    safe = safe.replace(/(<bdi[^>]*>.*?<\/bdi>)|([A-Za-z_][A-Za-z0-9_\s'+\-\/\.,?!]{1,70}[A-Za-z0-9_?!\.])/g, (match, existingBdi, latinPhrase) => {
+      if (existingBdi) return existingBdi;
+      const trimmed = latinPhrase.trim();
+      if (!trimmed) return match;
+      return ` <bdi dir="ltr" class="en-chip">${trimmed}</bdi> `;
+    });
+    return safe;
+  }
+
+  function toggleCurtain(forceState) {
+    const curtain = document.getElementById("aiCurtain");
+    const arrow = document.getElementById("curtainArrow");
+    const hint = document.getElementById("curtainHintBadge");
+    const shouldOpen = typeof forceState === "boolean" ? forceState : !curtain.classList.contains("open");
+    if (shouldOpen) { curtain.classList.add("open"); arrow.textContent = "▲"; hint.textContent = "اضغط لطي الستارة والتركيز على السبورة"; }
+    else { curtain.classList.remove("open"); arrow.textContent = "▼"; hint.textContent = "اضغط لفتح الستارة وشرح قاعدة أو معضلة جديدة"; }
+  }
+
+  function selectMode(mode, el) { selectedMode = mode; document.querySelectorAll(".mode-pills .pill-option").forEach(p => p.classList.remove("active")); el.classList.add("active"); }
+  function selectDepth(depth, el) { selectedDepth = depth; document.querySelectorAll(".depth-pills .pill-option").forEach(p => p.classList.remove("active")); el.classList.add("active"); }
+  function setPreset(mode, text) {
+    selectedMode = mode;
+    document.querySelectorAll(".mode-pills .pill-option").forEach(p => p.classList.toggle("active", p.dataset.mode === mode));
+    document.getElementById("topicInput").value = text;
+    showToast("تم تعبئة المثال! اضغط الآن على نسخ البرومبت.");
+  }
+
+  function buildPromptText() {
+    const attachImageWithPrompt = Boolean(window._attachImageWithPrompt);
+    const topicInput = document.getElementById("topicInput").value.trim();
+
+    const depthDesc = {
+      zero: "مستوى من الصفر تماماً: استخدم لغة عربية مبسطة جداً وتشبيهات واضحة مع الحفاظ التام على الدقة النحوية.",
+      medium: "مستوى متوسط: شرح متوازن يجمع بين التبسيط والدقة النحوية.",
+      deep: "مستوى متعمق: اشمل الحالات الخاصة، النفي، السؤال، والفروقات الدقيقة."
+    }[selectedDepth];
+
+    const sharedStructureRules = `
+قواعد بيداغوجية صارمة لضمان الفهم الحقيقي ومنع التشتت:
+1. قاعدة الدرس الواحد المركز (ممنوع الخلط):
+   * اشرح قاعدة واحدة فقط في كل كائن درس!
+   * إذا احتوت الصورة أو السؤال على أكثر من قاعدة مستقلة (مثلاً 3 أو 4 قواعد في صفحة كتاب)، افصلها داخل مصفوفة "lessons" بحيث يحصل كل موضوع على درس مستقل كامل بأمثلة وأسئلة خاصة به.
+   * عند استخراج 3 قواعد أو أكثر في مصفوفة "lessons"، اجعل كل درس مركزاً (مثالان في examples، وخطآن في mistakes، وسؤالان في quiz) حتى يظل الكود سريعاً ومكتملاً دون انقطاع.
+2. بناء الفهم الحقيقي في الشريحة الأولى (essence) عبر 3 أركان واضحة:
+   * "whatIsIt" (ماهية القاعدة - ما هي؟): عرّف القاعدة وأدواتها ببساطة ووضوح (18 إلى 30 كلمة).
+   * "whyLogic" (الأساس والسر المنطقي - لماذا تعمل هكذا؟): اشرح السبب المنطقي أو المقارنة بالعربية ليفهم المتعلم "لماذا" ولا يحفظ حفظاً أعمى (22 إلى 35 كلمة).
+   * "recipe" (طريقة كتابة الجملة بترقيم ذكي متكيّف مع نوع القاعدة):
+     * شرطان إلزاميان داخل جميع خطوات "recipe":
+       1) لا تقفز فوق خانة الفاعل أبداً! اذكر (الفاعل: اسم أو ضمير) صراحةً في موضعه الصحيح في كل جملة أو كتلة.
+       2) أضف تنبيه الثبات أو المطابقة بجانب الأفعال المساعدة لمنع فخ المفرد مثل [he / she / it] (مثلاً: اكتب "[had] ثابتة مع المفرد والجمع" أو "[would have] ثابتة بـ [have] حتى مع [he / she]" أو "[am / is / are] حسب الفاعل").
+     * الحالة أ — القواعد ذات الجملة الواحدة (مثل الأزمنة، النفي، المبني للمجهول): اجعل "type": "linear" وضع مصفوفة "steps" مرقّمة من 1 إلى 4 أو 5 خطوات؛ كل خطوة تحتوي على: "num" (رقمها)، "role" ("subj" أو "aux" أو "verb" أو "obj" أو "prep")، "label" (وصف مبسط للخطوة يتضمن تنبيه الثبات/المطابقة عند الحاجة)، "optional" (false للأركان الأساسية، و true للعناصر القابلة للحذف مثل المفعول به أو المكان وحرف الجر)، و "optNote" ("قابل للحذف" أو "إضافة اختيارية" عند optional: true).
+     * الحالة ب — القواعد المركبة من جملتين (مثل قواعد [If]، و [When / As soon as]، و [Although]): لا تكتب ترقيماً طويلاً من 1 إلى 8! اجعل "type": "two_blocks" وقسّمها إلى كتلتين قصيرتين: "block1Title" و "block1Steps" (3 خطوات فقط 1-2-3 تبدأ بـ [أداة الربط + الفاعل])، ثم "connector": "، (فاصلة)"، ثم "block2Title" و "block2Steps" (3 خطوات فقط 1-2-3 تبدأ بـ [الفاعل + الفعل المساعد مع تنبيه ثباته]).
+     * الحالة ج — قواعد الاختيار بين أداتين (مثل [a / an] أو [since / for]): اجعل "type": "choice" وضع في "steps" خطوتين فقط (1. افحص ما بعد الفراغ، 2. اختر الأداة المناسبة).
+     * أضف داخل "recipe" مصفوفة "studentDrills" (2 إلى 3 أمثلة متدرجة لتطبيق المتعلم: تبدأ بالجملة الأساسية القصيرة ثم توسعها بإضافة المفعول به أو المكان، ونوّع فيها الفاعل ليشمل المفرد [he / she]، وكل عنصر يحتوي على "stage" و "en" و "ar").
+     * أضف داخل "recipe" كائن "builder" لورشة تركيب الجملة التفاعلية للمتعلم، يحتوي على مصفوفة "slots" (3 إلى 5 خانات متتابعة؛ كل خانة تحتوي على: "label"، "role"، "optional" (true للعناصر القابلة للحذف)، ومصفوفة "options" من 3 إلى 4 خيارات إنجليزية صحيحة متوافقة تماماً مع بعضها، مع جعل أول عنصر في الخيارات الاختيارية نصاً فارغاً "").
+   * "goldenRule": الخلاصة الذهبية في سطر واحد حاسم (10 إلى 16 كلمة).
+3. الهوية الرسمية والصيغ الثلاث وبوصلة الضمائر:
+   * اكتب "ruleNameEn" (الاسم العلمي الإنجليزي الدقيق للقاعدة) و"ruleNameAr" (الاسم العربي الدقيق للقاعدة) في كل درس.
+   * أضف "signalWords" (مصفوفة من 3 إلى 5 كلمات مفتاحية دالة على القاعدة في الاختبارات، أو مصفوفة فارغة [] إذا لم تكن للقاعدة كلمات دلالية محددة).
+   * أضف "forms" (جملة مرجعية واحدة بصيغها الثلاث: "affirmative" للإثبات، "negative" للنفي، "question" للسؤال، كل صيغة تحتوي على "en" و "ar").
+   * في "tree": إذا كانت القاعدة تتغير حسب المفرد والجمع (مثل [am/is/are] أو [do/does] أو [have/has] أو [was/were]) أضف كائن "pronounMatrix"؛ وإلا اجعله null.
+4. وضوح بقية الشرائح بلا حشو وبلا بخل مخلّ:
+   * "explanation" في التشجير، و"why" في الأمثلة، و"reason" في الأخطاء: جملة تعليلية مفيدة (10 إلى 16 كلمة) توضح السبب بلغة بسيطة وتبتعد عن المصطلحات النحوية المعقدة.
+5. الدقة النحوية 150%: فرّق بدقة بين الفعل الرابط (Linking Verb) والفعل المساعد (Auxiliary Verb) والفعل الأساسي (Main Verb).
+6. أخرج النتيجة بصيغة JSON صالحة 100% فقط، بدون أي مقدمات أو خاتمات خارج كود JSON.
+7. لمنع تداخل النصوص العربية والإنجليزية: أي كلمة أو رمز إنجليزي تكتبه داخل أي نص عربي ضعه حصراً بين قوسين مربعين هكذا: [is] أو [Verb + ing].
+8. في مصفوفة tokens، قسم الجملة إلى وحدات واضحة وحدد لكل وحدة role من هذه القيم الخمس فقط:
+   * "subj" (الفاعل)
+   * "aux" (فعل مساعد / فعل ربط / محدد زمن)
+   * "verb" (الفعل الحركي الأساسي)
+   * "obj" (مفعول به / خبر / صفة / اسم مكمل)
+   * "prep" (حرف جر / ظرف / إضافة زمان أو مكان)
+9. في arrows، حدد الأسهم البصرية التي تربط بين الكلمات (from و to هما رقم فهرس الكلمة في tokens يبدأ من 0).`;
+
+    const lessonSchemaTemplate = `{
+  "lessons": [
+    {
+      "mode": "${attachImageWithPrompt ? "rule" : selectedMode}",
+      "ruleNameEn": "Official English Grammar Rule Name",
+      "ruleNameAr": "الاسم الرسمي للقاعدة بالعربية",
+      "signalWords": ["keyword1", "keyword2", "keyword3"],
+      "title": "عنوان محدد لقاعدة واحدة فقط",
+      "subtitle": "سؤال محوري واضح يلخّص هدف هذه القاعدة",
+      "essence": {
+        "whatIsIt": "ماهية القاعدة: تعريف مبسط للقاعدة والكلمات المستخدمة فيها (ضع الإنجليزية بين [ ])",
+        "whyLogic": "الأساس المنطقي: لماذا تعمل القاعدة بهذه الطريقة وكيف نقربها للعربية؟",
+        "recipe": {
+          "type": "linear",
+          "title": "3️⃣ طريقة كتابة الجملة (خطوات التطبيق)",
+          "steps": [
+            { "num": "1", "role": "subj", "label": "اسم أو ضمير (الفاعل)", "optional": false },
+            { "num": "2", "role": "aux", "label": "فعل مساعد (مع تنبيه الثبات أو المطابقة)", "optional": false },
+            { "num": "3", "role": "verb", "label": "الفعل الأساسي", "optional": false },
+            { "num": "4", "role": "obj", "label": "مفعول به", "optional": true, "optNote": "قابل للحذف" }
+          ],
+          "studentDrills": [
+            { "stage": "1. الجملة الأساسية", "en": "Short core sentence.", "ar": "توضيح الاكتمال" },
+            { "stage": "2. + إضافة اختيارية", "en": "Expanded sentence with object.", "ar": "توضيح الإضافة" }
+          ],
+          "builder": {
+            "slots": [
+              { "label": "1. الفاعل", "role": "subj", "options": ["He", "She", "Ali"] },
+              { "label": "2. الفعل المساعد", "role": "aux", "options": ["is"] },
+              { "label": "3. الفعل الأساسي", "role": "verb", "options": ["reading", "writing"] },
+              { "label": "4. مفعول به (اختياري)", "role": "obj", "optional": true, "options": ["", "a book", "the lesson"] }
+            ]
+          }
+        },
+        "goldenRule": "القاعدة الذهبية المركّزة في سطر واحد"
+      },
+      "tree": {
+        "pronounMatrix": null,
+        "rootTitle": "تفرعات وحالات هذه القاعدة",
+        "branches": [
+          { "badge": "الحالة الأولى", "formula": "Structure / Formula", "explanation": "متى وكيف نستخدم هذه الحالة؟", "exampleEn": "First English example.", "exampleAr": "الترجمة العربية مع التوضيح" },
+          { "badge": "الحالة الثانية", "formula": "Second Structure", "explanation": "متى وكيف نستخدم الحالة الثانية؟", "exampleEn": "Second English example.", "exampleAr": "الترجمة العربية مع التوضيح" }
+        ]
+      },
+      "forms": {
+        "affirmative": { "en": "Affirmative example.", "ar": "توضيح صيغة الإثبات" },
+        "negative": { "en": "Negative example.", "ar": "توضيح صيغة النفي" },
+        "question": { "en": "Question example?", "ar": "توضيح صيغة السؤال" }
+      },
+      "anatomyDiagrams": [
+        {
+          "label": "تشريح جملة تطبيقية على القاعدة",
+          "tokens": [ { "word": "Word1", "role": "subj", "roleLabel": "الفاعل", "subNote": "وظيفتها" }, { "word": "Word2", "role": "verb", "roleLabel": "الفعل", "subNote": "وظيفتها" } ],
+          "arrows": [ { "from": 0, "to": 1, "label": "العلاقة النحوية", "color": "#34d399" } ]
+        }
+      ],
+      "examples": [ { "parts": [ { "text": "She", "role": "subj" }, { "text": "is", "role": "aux" }, { "text": "ready.", "role": "obj" } ], "arabic": "الترجمة العربية", "why": "تعليل واضح لسبب الصياغة" } ],
+      "mistakes": [ { "wrong": "صياغة خاطئة شائعة", "right": "الصياغة الصحيحة", "reason": "سبب الخطأ وكيف نتجنبه" } ],
+      "quiz": [ { "question": "سؤال اختيار من متعدد يختبر فهم القاعدة", "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"], "correctIndex": 0, "explanation": "توضيح سبب صحة الإجابة" } ]
+    }
+  ]
+}`;
+
+    if (attachImageWithPrompt) {
+      const focusInstruction = topicInput
+        ? `ملاحظة/سؤال المتعلم حول الصورة: "${topicInput}". اجعل هذا السؤال محور التركيز أثناء تحليل الصورة.`
+        : `إذا احتوت الصورة على عدة قواعد منفصلة في صفحة كتاب، افصل كل قاعدة في عنصر مستقل داخل مصفوفة "lessons" حتى لا يتشتت المتعلم.`;
+
+      return `أنت أستاذ لغويات ومحلل بصري متخصص في تبسيط قواعد اللغة الإنجليزية للناطقين بالعربية بدقة 150%.
+مهمتك تحليل الصورة المرفقة واستخراج القواعد منها وشرح أساسها ومنطقها وطريقة تطبيقها بوضوح تام.
+${focusInstruction}
+مستوى الشرح المطلوب: ${depthDesc}
+
+تعليمات تحليل الصورة:
+* اعتمد حصراً على محتوى الصورة المرفقة، ولا تخمّن أي نص غير واضح.
+* اشرح لكل قاعدة ماهيتها وأساسها المنطقي وطريقة تطبيقها المرقّمة مع أمثلة واضحة من الصورة أو مطابقة لها.
+${sharedStructureRules}
+
+التزم بهذا الهيكل الدقيق لـ JSON:
+${lessonSchemaTemplate}`;
+    }
+
+    const topic = topicInput || "لغز كلمة is مع الاسم ومع الفعل المستمر";
+    const modeDesc = selectedMode === "dilemma"
+      ? "حل معضلة منطقية وتفكيك سبب اللخبطة في ذهن المتعلم العربي من الجذور."
+      : "شرح قاعدة نحوية متكاملة من الأساس (ماهيتها، منطقها، وطريقة كتابة الجملة خطوة بخطوة).";
+
+    return `أنت أستاذ لغويات وخبير في تبسيط قواعد اللغة الإنجليزية للناطقين بالعربية بدقة علمية 150%.
+المطلوب: ${modeDesc}
+مستوى الشرح: ${depthDesc}
+موضوع/سؤال المتعلم: "${topic}"
+${sharedStructureRules}
+
+التزم بهذا الهيكل الدقيق لـ JSON:
+${lessonSchemaTemplate}`;
+  }
+
+  function copyPromptToClipboard() {
+    const prompt = buildPromptText();
+    copyText(prompt, "✅ تم نسخ البرومبت! الصقه في ChatGPT أو Gemini ثم الصق كود JSON هنا.");
+  }
+
+  function extractAndCleanJson(rawText) {
+    if (!rawText || !rawText.trim()) throw new Error("الصندوق فارغ! يرجى لصق كود JSON أولاً.");
+    let text = rawText.trim();
+    const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenceMatch && fenceMatch[1]) text = fenceMatch[1].trim();
+    const firstBrace = text.indexOf("{");
+    const lastBrace = text.lastIndexOf("}");
+    if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) throw new Error("لم يتم العثور على هيكل JSON صالح (الأقواس { } مفقودة).");
+    text = text.slice(firstBrace, lastBrace + 1);
+    text = text.replace(/,\s*([}\]])/g, "$1").replace(/[\u201C\u201D]/g, '"');
+    try { return JSON.parse(text); } catch (e) { throw new Error("تعذر قراءة الكود بسبب خطأ في صياغة JSON من الذكاء الاصطناعي. تأكد من نسخ الرد كاملاً."); }
+  }
+
+  let lessonBundle = [JSON.parse(JSON.stringify(DEFAULT_LESSON))];
+  let activeLessonIdx = 0;
+
+  function normalizeLessonData(data) {
+    const ess = data.essence || {};
+    return {
+      id: data.id || "lesson-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      mode: data.mode || selectedMode,
+      ruleNameEn: data.ruleNameEn || "",
+      ruleNameAr: data.ruleNameAr || "",
+      signalWords: Array.isArray(data.signalWords) ? data.signalWords : [],
+      title: data.title || "شرح قاعدة إنجليزية",
+      subtitle: data.subtitle || "",
+      essence: {
+        whatIsIt: ess.whatIsIt || ess.arabicCompare || "",
+        whyLogic: ess.whyLogic || ess.resolution || "",
+        howToApply: ess.howToApply || "",
+        recipe: ess.recipe || null,
+        quickExampleEn: ess.quickExampleEn || (data.examples?.[0]?.parts || []).map(p => p.text).join(" ") || "",
+        quickExampleAr: ess.quickExampleAr || data.examples?.[0]?.arabic || "",
+        arabicCompare: ess.arabicCompare || "",
+        resolution: ess.resolution || "",
+        goldenRule: ess.goldenRule || "ركز على وظيفة كل كلمة داخل الجملة."
+      },
+      tree: {
+        pronounMatrix: data.tree?.pronounMatrix || null,
+        rootTitle: data.tree?.rootTitle || data.title || "تفرعات القاعدة",
+        branches: Array.isArray(data.tree?.branches) ? data.tree.branches : []
+      },
+      forms: data.forms || null,
+      anatomyDiagrams: Array.isArray(data.anatomyDiagrams) ? data.anatomyDiagrams : [],
+      examples: Array.isArray(data.examples) ? data.examples : [],
+      mistakes: Array.isArray(data.mistakes) ? data.mistakes : [],
+      quiz: Array.isArray(data.quiz) ? data.quiz : [],
+      extraNotes: Array.isArray(data.extraNotes) ? data.extraNotes : []
+    };
+  }
+
+  function switchBundledLesson(idx) {
+    if (!lessonBundle[idx]) return;
+    activeLessonIdx = idx;
+    currentLesson = lessonBundle[idx];
+    currentSlide = 0; quizAnswers = {}; activeFollowupType = null;
+    renderLessonBoard();
+  }
+
+  function parseAndRenderUserJson() {
+    const raw = document.getElementById("jsonInput").value;
+    try {
+      const parsed = extractAndCleanJson(raw);
+      if (parsed.followupType) { applyFollowupPayload(parsed); document.getElementById("jsonInput").value = ""; return; }
+      if (Array.isArray(parsed.lessons) && parsed.lessons.length > 0) {
+        lessonBundle = parsed.lessons.map(normalizeLessonData);
+      } else {
+        lessonBundle = [normalizeLessonData(parsed)];
+      }
+      activeLessonIdx = 0;
+      currentLesson = lessonBundle[0];
+      currentSlide = 0; quizAnswers = {}; activeFollowupType = null; showAllSlides = false;
+      document.getElementById("toggleAllViewBtn").textContent = "👁️ عرض كل الشرائح معاً";
+      renderLessonBoard(); toggleCurtain(false);
+      const countMsg = lessonBundle.length > 1 ? ` (${lessonBundle.length} قواعد منفصلة للتركيز)` : "";
+      showToast(`🎉 تم بناء السبورة البصرية بنجاح${countMsg}!`);
+    } catch (err) { alert("⚠️ تنبيه: " + err.message); }
+  }
+
+  function toggleFollowupDrawer(type) {
+    const drawer = document.getElementById("followupDrawer");
+    if (!drawer) return;
+    if (activeFollowupType === type && drawer.classList.contains("open")) {
+      drawer.classList.remove("open"); activeFollowupType = null;
+      document.querySelectorAll(".followup-card-btn").forEach(b => b.classList.remove("active"));
+      return;
+    }
+    activeFollowupType = type;
+    document.querySelectorAll(".followup-card-btn").forEach(b => b.classList.toggle("active", b.dataset.ftype === type));
+    drawer.classList.add("open"); renderFollowupDrawerBody();
+  }
+
+  function renderFollowupDrawerBody() {
+    const body = document.getElementById("followupDrawerBody");
+    if (!body) return;
+    if (activeFollowupType === "more_questions") {
+      body.innerHTML = `<p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">سيتم توليد <strong>5 أسئلة إضافية جديدة</strong> بنفس مستوى وتفاصيل القاعدة الحالية وإضافتها مباشرة إلى قائمة الاختبار أعلاه:</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"><button type="button" class="btn btn-amber" onclick="copyFollowupPrompt('more_questions')">📋 1. نسخ برومبت الأسئلة الإضافية</button></div>
+        <textarea id="followupJsonInput" class="json-textarea" style="min-height:110px;" placeholder="2. الصق كود JSON الخاص بالأسئلة الإضافية هنا..."></textarea>
+        <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="applyFollowupFromDrawer()">➕ أضف الأسئلة للاختبار الآن</button>`;
+    } else if (activeFollowupType === "simpler") {
+      body.innerHTML = `<p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">سيقوم الذكاء الاصطناعي بإعادة شرح نفس القاعدة (<bdi dir="ltr" class="en-chip">${currentLesson.title}</bdi>) بأسلوب أبسط بكثير مع تشبيه من الحياة اليومية وإضافته كبطاقة توضيحية تابعة:</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"><button type="button" class="btn btn-amber" onclick="copyFollowupPrompt('simpler')">📋 1. نسخ برومبت التبسيط الإضافي</button></div>
+        <textarea id="followupJsonInput" class="json-textarea" style="min-height:110px;" placeholder="2. الصق كود JSON الخاص بالشرح المبسط هنا..."></textarea>
+        <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="applyFollowupFromDrawer()">💡 أضف الشرح المبسط للدرس</button>`;
+    } else if (activeFollowupType === "branch_question") {
+      body.innerHTML = `<p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:8px;">اكتب سؤالك التابع لنفس القاعدة (مثلاً: <em>طيب ليش استخدمنا هذا الزمن هنا؟ كيف أنفي الجملة؟ متى أضع علامة سؤال؟</em>):</p>
+        <input type="text" id="branchQuestionInput" style="width:100%; margin-bottom:10px;" placeholder="اكتب استفسارك التابع لنفس القاعدة هنا..." />
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"><button type="button" class="btn btn-amber" onclick="copyFollowupPrompt('branch_question')">📋 1. نسخ برومبت السؤال التابع</button></div>
+        <textarea id="followupJsonInput" class="json-textarea" style="min-height:110px;" placeholder="2. الصق كود JSON للإجابة التابعة هنا..."></textarea>
+        <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="applyFollowupFromDrawer()">📌 ألحق الإجابة بنفس القاعدة</button>`;
+    }
+  }
+
+  function copyFollowupPrompt(type) {
+    const lessonContext = `القاعدة الحالية: "${currentLesson.title}" (${currentLesson.subtitle}). القاعدة الذهبية: "${currentLesson.essence.goldenRule}".`;
+    const colorRolesRule = `في extraExamples حدد role لكل جزء من هذه القيم الخمس فقط: "subj" (فاعل)، "aux" (فعل مساعد/ربط)، "verb" (فعل أساسي)، "obj" (مفعول/خبر/صفة)، "prep" (حرف جر/ظرف). ضع أي كلمة إنجليزية داخل النص العربي بين [ ].`;
+    let prompt = "";
+    if (type === "more_questions") {
+      prompt = `أنت خبير تعليمي في قواعد اللغة الإنجليزية.\nالسياق: المتعلم يدرس حالياً هذا الدرس: ${lessonContext}\nالمطلوب: أنشئ 5 أسئلة اختيار من متعدد جديدة ومختلفة تختبر فهمه العميق لنفس هذه القاعدة بدقة 150%، دون تكرار الأسئلة السابقة.\nضع أي كلمة إنجليزية داخل النص العربي بين [ ].\nأخرج JSON صالح 100% فقط بهذا الشكل:\n{\n  "followupType": "more_questions",\n  "quiz": [\n    {\n      "question": "نص السؤال",\n      "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],\n      "correctIndex": 0,\n      "explanation": "شرح دقيق لسبب صحة الإجابة"\n    }\n  ]\n}`;
+    } else if (type === "simpler") {
+      prompt = `أنت خبير في تبسيط قواعد اللغة الإنجليزية لمن مستواه صفر.\nالسياق: المتعلم يدرس حالياً: ${lessonContext}\nالمطلوب: بسّط الفكرة بدون فقرات طويلة عبر 3 نقاط مركّزة وتشبيه حياتي ملموس بدقة نحوية 150%.\n${colorRolesRule}\nأخرج JSON صالح 100% فقط بهذا الشكل:\n{\n  "followupType": "simpler",\n  "noteTitle": "تبسيط إضافي: الفكرة بتشبيه حياتي",\n  "directVerdict": "خلاصة القاعدة في سطر واحد سهل جداً (10 إلى 15 كلمة)",\n  "keyDifference": "تشبيه حياتي ملموس يقرّب الفكرة للمتعلم العربي (15 إلى 25 كلمة)",\n  "quickTest": "خطوة سريعة يطبقها المتعلم للتأكد من صحة جملته (10 إلى 15 كلمة)",\n  "extraExamples": [\n    {\n      "parts": [ { "text": "He", "role": "subj" }, { "text": "is", "role": "aux" }, { "text": "tall.", "role": "obj" } ],\n      "arabic": "الترجمة",\n      "why": "التوضيح السريع"\n    }\n  ]\n}`;
+    } else if (type === "branch_question") {
+      const rawQ = (document.getElementById("branchQuestionInput")?.value || "").trim() || "لماذا نستخدم هذا الزمن بالتحديد وكيف نصيغ النفي والسؤال؟";
+      const safeTitleQ = rawQ.split('"').join("'");
+      prompt = `أنت أستاذ لغويات وخبير في قواعد اللغة الإنجليزية بدقة 150%.\nالسياق (نحن داخل نفس الدرس ولا نبدأ درساً جديداً): ${lessonContext}\nسؤال المتعلم التابع لنفس القاعدة: "${safeTitleQ}"\nالمطلوب: أجب عن هذا السؤال التفرعي بدقة علمية عالية مع تفكيك الإجابة إلى 3 بطاقات قصيرة ومباشرة بدون حشو، وقدم مثالين ملونين وسؤالاً تدريبياً واحداً.\n${colorRolesRule}\nأخرج JSON صالح 100% فقط بهذا الشكل:\n{\n  "followupType": "branch_question",\n  "noteTitle": "توضيح تابع: ${safeTitleQ}",\n  "directVerdict": "الحكم المباشر على سؤال المتعلم في سطر واحد حاسم (10 إلى 15 كلمة)",\n  "keyDifference": "الفرق الجوهري بين التركيبين أو سبب الاختلاف بدقة نحوية (18 إلى 28 كلمة)",\n  "quickTest": "اختبار أو علامة عملية سريعة للتمييز بينهما في أي جملة (10 إلى 16 كلمة)",\n  "extraExamples": [\n    { "parts": [ { "text": "I", "role": "subj" }, { "text": "am used", "role": "obj" }, { "text": "to", "role": "prep" }, { "text": "coffee.", "role": "obj" } ], "arabic": "الترجمة", "why": "التوضيح" }\n  ],\n  "quiz": [\n    { "question": "سؤال سريع للتأكد من فهم هذه الجزئية", "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"], "correctIndex": 0, "explanation": "شرح الإجابة" }\n  ]\n}`;
+    }
+    copyText(prompt, "✅ تم نسخ برومبت المتابعة المركّز! الصقه في الذكاء الاصطناعي ثم الصق النتيجة بالأسفل.");
+  }
+
+  function applyFollowupFromDrawer() {
+    const raw = document.getElementById("followupJsonInput")?.value || "";
+    try { const parsed = extractAndCleanJson(raw); applyFollowupPayload(parsed); } catch (err) { alert("⚠️ تنبيه: " + err.message); }
+  }
+
+  function applyFollowupPayload(data) {
+    let addedSomething = false;
+    if (Array.isArray(data.quiz) && data.quiz.length) {
+      currentLesson.quiz = [...(currentLesson.quiz || []), ...data.quiz];
+      addedSomething = true;
+    }
+    if (Array.isArray(data.extraExamples) && data.extraExamples.length) {
+      currentLesson.examples = [...(currentLesson.examples || []), ...data.extraExamples];
+      addedSomething = true;
+    }
+    if (data.directVerdict || data.keyDifference || data.quickTest || data.explanation) {
+      currentLesson.extraNotes = currentLesson.extraNotes || [];
+      currentLesson.extraNotes.push({
+        title: data.noteTitle || "إضافة وتوضيح تابع للقاعدة",
+        directVerdict: data.directVerdict || "",
+        keyDifference: data.keyDifference || "",
+        quickTest: data.quickTest || "",
+        explanation: data.explanation || ""
+      });
+      window._extraPopupUnlocked = true;
+      addedSomething = true;
+    }
+    activeFollowupType = null;
+    renderLessonBoard();
+    updateCornerExtraTrigger();
+    if (addedSomething && (currentLesson.extraNotes || []).length && window._extraPopupUnlocked) openExtraNotesPopup();
+    showToast("✅ تم إضافة الشرح المركّز في النافذة المنبثقة لنفس القاعدة!");
+  }
+
+  const SLIDE_DEFS = [
+    { title: "الفكرة الأساسية", icon: "💡" },
+    { title: "التشجير", icon: "🌳" },
+    { title: "تحليل الجملة", icon: "🏹" },
+    { title: "أمثلة وأخطاء", icon: "🎯" },
+    { title: "الاختبار", icon: "🏆" }
+  ];
+
+  function renderLessonBoard() {
+    const switcher = document.getElementById("multiLessonSwitcher");
+    if (switcher) {
+      if (lessonBundle.length > 1) {
+        switcher.style.display = "flex";
+        switcher.innerHTML = `<span class="ar-badge-font" style="font-size:0.86rem; color:#7dd3fc; font-weight:700;">📚 القواعد المستخرجة (${lessonBundle.length}) — اختر قاعدة واحدة للتركيز:</span>` +
+          lessonBundle.map((les, idx) => `<button type="button" class="lesson-switch-pill ${idx === activeLessonIdx ? "active" : ""}" onclick="switchBundledLesson(${idx})">${idx + 1}. ${formatBidiText(les.title)}</button>`).join("");
+      } else {
+        switcher.style.display = "none";
+        switcher.innerHTML = "";
+      }
+    }
+    const idBar = document.getElementById("ruleIdentityBar");
+    if (idBar) {
+      const hasName = Boolean(currentLesson.ruleNameEn || currentLesson.ruleNameAr);
+      idBar.style.display = hasName ? "flex" : "none";
+      document.getElementById("ruleNameEnText").textContent = currentLesson.ruleNameEn || "";
+      document.getElementById("ruleNameArText").textContent = currentLesson.ruleNameAr || "";
+      const sigWrap = document.getElementById("signalWordsWrap");
+      if (sigWrap) {
+        if (Array.isArray(currentLesson.signalWords) && currentLesson.signalWords.length) {
+          sigWrap.style.display = "inline-flex";
+          sigWrap.innerHTML = `<span style="font-size:0.76rem; color:#fde68a; font-weight:700;">🔑 كلمات مفتاحية:</span>` +
+            currentLesson.signalWords.map(w => `<span class="signal-chip en-text">${w}</span>`).join("");
+        } else {
+          sigWrap.style.display = "none";
+          sigWrap.innerHTML = "";
+        }
+      }
+    }
+    document.getElementById("lessonTitle").innerHTML = formatBidiText(currentLesson.title);
+    document.getElementById("lessonSubtitle").innerHTML = formatBidiText(currentLesson.subtitle);
+    document.getElementById("lessonModeBadge").textContent = currentLesson.mode === "dilemma" ? "🧠 حل معضلة منطقية" : "📐 شرح قاعدة متكاملة";
+    renderSlideTabs(); renderStageContent(); updateFooterControls();
+  }
+
+  function toggleProjectorMode(forceState) {
+    const isOn = typeof forceState === "boolean" ? forceState : !document.body.classList.contains("projector-mode");
+    document.body.classList.toggle("projector-mode", isOn);
+    const btn = document.getElementById("projectorModeBtn");
+    if (btn) btn.textContent = isOn ? "🔙 إنهاء وضع السبورة" : "🖥️ وضع السبورة";
+    if (currentSlide === 2 || showAllSlides) setTimeout(drawAllSvgArrows, 40);
+    showToast(isOn ? "🖥️ تم تفعيل وضع السبورة الصافي للعرض (اضغط ESC للخروج)" : "تمت العودة للوضع الكامل.");
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("projector-mode")) toggleProjectorMode(false);
+  });
+
+  function renderSlideTabs() {
+    const tabsEl = document.getElementById("slideTabs"); tabsEl.innerHTML = "";
+    SLIDE_DEFS.forEach((s, idx) => {
+      if (idx === 4 && (!currentLesson.quiz || currentLesson.quiz.length === 0)) return;
+      const badgeExtra = idx === 4 && currentLesson.quiz?.length ? ` (${currentLesson.quiz.length})` : "";
+      const btn = document.createElement("button");
+      btn.className = "slide-tab" + (!showAllSlides && currentSlide === idx ? " active" : "");
+      btn.onclick = () => { showAllSlides = false; document.getElementById("toggleAllViewBtn").textContent = "👁️ عرض كل الشرائح معاً"; currentSlide = idx; renderSlideTabs(); renderStageContent(); updateFooterControls(); };
+      btn.innerHTML = `<span class="slide-num">${idx + 1}</span><span>${s.icon} ${s.title}${badgeExtra}</span>`;
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function toggleShowAllMode() {
+    showAllSlides = !showAllSlides;
+    document.getElementById("toggleAllViewBtn").textContent = showAllSlides ? "📑 العودة لوضع الشرائح" : "👁️ عرض كل الشرائح معاً";
+    renderSlideTabs(); renderStageContent(); updateFooterControls();
+  }
+
+  function changeSlide(delta) {
+    const maxIdx = currentLesson.quiz && currentLesson.quiz.length ? 4 : 3;
+    currentSlide = Math.max(0, Math.min(maxIdx, currentSlide + delta));
+    renderSlideTabs(); renderStageContent(); updateFooterControls();
+  }
+
+  function updateFooterControls() {
+    const footer = document.getElementById("slideFooter");
+    const legendBar = document.getElementById("legendBar");
+    if (legendBar) {
+      legendBar.style.display = (showAllSlides || currentSlide === 2 || currentSlide === 3) ? "flex" : "none";
+    }
+    if (showAllSlides) { footer.style.display = "none"; return; }
+    footer.style.display = "flex";
+    const hasQuiz = currentLesson.quiz && currentLesson.quiz.length > 0;
+    const totalExplanationSlides = 4;
+    document.getElementById("prevSlideBtn").disabled = currentSlide === 0;
+    const nextContainer = document.getElementById("nextOrQuizContainer");
+    if (currentSlide < 3) {
+      document.getElementById("slideCounterText").textContent = `شريحة الشرح ${currentSlide + 1} من ${totalExplanationSlides}`;
+      nextContainer.innerHTML = `<button class="btn btn-primary" onclick="changeSlide(1)">الشريحة التالية ⬅️</button>`;
+    } else if (currentSlide === 3) {
+      document.getElementById("slideCounterText").textContent = `نهاية الشرح البصري (4 من 4)`;
+      if (hasQuiz) nextContainer.innerHTML = `<button class="btn btn-amber" onclick="changeSlide(1)">🏆 الانتقال للاختبار السريع</button>`;
+      else nextContainer.innerHTML = `<button class="btn btn-primary" onclick="toggleCurtain(true)">✨ شرح قاعدة جديدة</button>`;
+    } else {
+      document.getElementById("slideCounterText").textContent = `اختبار الفهم (${currentLesson.quiz.length} أسئلة)`;
+      nextContainer.innerHTML = `<button class="btn btn-primary" onclick="toggleCurtain(true)">✨ شرح قاعدة أخرى جديدة</button>`;
+    }
+  }
+
+  function renderStageContent() {
+    const stage = document.getElementById("slideStage");
+    if (showAllSlides) {
+      const blocks = [
+        { title: "1. الفكرة الأساسية والقاعدة الذهبية", html: buildSlide0Essence() },
+        { title: "2. التشجير البصري للقاعدة", html: buildSlide1Tree() },
+        { title: "3. تحليل الجملة بالأسهم", html: buildSlide2Anatomy() },
+        { title: "4. أمثلة تطبيقية وأخطاء شائعة", html: buildSlide3ExamplesAndMistakes() },
+        { title: "5. اختبار الفهم التفاعلي", html: currentLesson.quiz?.length ? buildSlide4Quiz() : buildFollowupStudioHtml() }
+      ];
+      stage.innerHTML = blocks.map(b => `<details open class="stage-collapsible"><summary><span>${b.title}</span><span style="font-size:0.8rem; opacity:0.8;">اضغط للطيّ / الفتح</span></summary>${b.html}</details>`).join("");
+      setTimeout(drawAllSvgArrows, 30); return;
+    }
+    switch (currentSlide) {
+      case 0: stage.innerHTML = buildSlide0Essence(); break;
+      case 1: stage.innerHTML = buildSlide1Tree(); break;
+      case 2: stage.innerHTML = buildSlide2Anatomy(); setTimeout(drawAllSvgArrows, 30); break;
+      case 3: stage.innerHTML = buildSlide3ExamplesAndMistakes(); break;
+      case 4: stage.innerHTML = buildSlide4Quiz(); break;
+    }
+  }
+
+  function buildSlide0Essence() {
+    const e = currentLesson.essence;
+    const topPillars = [];
+    if (e.whatIsIt) {
+      topPillars.push(`<div class="pillar-card pillar-what">
+        <div class="pillar-head" style="color:#7dd3fc;">1️⃣ ماهية القاعدة (ما هي؟)</div>
+        <p style="font-size:0.96rem; color:#ecfdf5;">${formatBidiText(e.whatIsIt)}</p>
+      </div>`);
+    }
+    if (e.whyLogic) {
+      topPillars.push(`<div class="pillar-card pillar-why">
+        <div class="pillar-head" style="color:#fde68a;">2️⃣ الأساس والمنطق (لماذا هكذا؟)</div>
+        <p style="font-size:0.96rem; color:#fef3c7;">${formatBidiText(e.whyLogic)}</p>
+      </div>`);
+    }
+    if (!e.recipe && e.howToApply) {
+      topPillars.push(`<div class="pillar-card pillar-how">
+        <div class="pillar-head" style="color:#6ee7b7;">3️⃣ الطريقة (كيف أطبقها؟)</div>
+        <p style="font-size:0.96rem; color:#ecfdf5;">${formatBidiText(e.howToApply)}</p>
+      </div>`);
+    }
+
+    const renderStepCard = (st, idx) => {
+      const roleCls = ["subj", "aux", "verb", "obj", "prep"].includes(st.role) ? "step-" + st.role : "step-obj";
+      const isOpt = Boolean(st.optional);
+      const badgeHtml = isOpt
+        ? `<span class="recipe-opt-tag">${formatBidiText(st.optNote || "قابل للحذف")}</span>`
+        : `<span class="recipe-req-tag">ركن أساسي</span>`;
+      return `<div class="recipe-step-card ${roleCls} ${isOpt ? "is-optional" : ""}">
+        <div class="recipe-step-top">
+          <span class="recipe-step-num">${formatBidiText(String(st.num || idx + 1))}</span>
+          ${badgeHtml}
+        </div>
+        <div class="recipe-step-text">${formatBidiText(st.label || "")}</div>
+      </div>`;
+    };
+
+    let recipeHtml = "";
+    if (e.recipe) {
+      const r = e.recipe;
+      const typeLabel = r.type === "two_blocks" ? "ترقيم الكتلتين (شرط + نتيجة)" : (r.type === "choice" ? "مفتاح الاختيار السريع" : "وصفة البناء المرقّمة");
+      let bodyHtml = "";
+      if (r.type === "two_blocks" && Array.isArray(r.block1Steps) && Array.isArray(r.block2Steps)) {
+        bodyHtml = `<div class="recipe-two-blocks">
+          <div class="recipe-clause-box">
+            <div class="recipe-clause-title">${formatBidiText(r.block1Title || "الكتلة الأولى")}</div>
+            <div class="recipe-steps-row">${r.block1Steps.map(renderStepCard).join("")}</div>
+          </div>
+          <div class="recipe-comma-pill">${formatBidiText(r.connector || "، (فاصلة)")}</div>
+          <div class="recipe-clause-box">
+            <div class="recipe-clause-title">${formatBidiText(r.block2Title || "الكتلة الثانية")}</div>
+            <div class="recipe-steps-row">${r.block2Steps.map(renderStepCard).join("")}</div>
+          </div>
+        </div>`;
+      } else if (Array.isArray(r.steps) && r.steps.length) {
+        bodyHtml = `<div class="recipe-steps-row">${r.steps.map(renderStepCard).join("")}</div>`;
+      }
+
+      const drillsHtml = Array.isArray(r.studentDrills) && r.studentDrills.length
+        ? `<div class="student-drill-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span class="student-drill-title" style="margin-bottom:0;">✍️ تطبيق المتعلم المتدرج (اضغط على المرحلة لكشف الحل):</span>
+              <button type="button" class="btn" style="padding:3px 10px; font-size:0.78rem;" onclick="document.querySelectorAll('.drill-chip').forEach(c => c.classList.toggle('revealed'))">👁️ إظهار / إخفاء الكل</button>
+            </div>
+            <div class="drill-steps-list">${r.studentDrills.map(d => `
+              <div class="drill-chip" onclick="this.classList.add('revealed')">
+                <div>
+                  <div style="font-size:0.76rem; color:#6ee7b7; font-weight:700;">${formatBidiText(d.stage || "")}</div>
+                  <span class="drill-reveal-hint">👆 اضغط لكشف التطبيق</span>
+                  <div class="drill-spoiler">
+                    <div class="en-text" style="color:#fff; font-size:0.98rem;">${d.en || ""}</div>
+                    ${d.ar ? `<div style="font-size:0.78rem; color:#a7f3d0;">${formatBidiText(d.ar)}</div>` : ""}
+                  </div>
+                </div>
+                <button class="speak-btn" style="width:30px; height:30px; font-size:0.85rem;" onclick="event.stopPropagation(); this.closest('.drill-chip').classList.add('revealed'); speakEnglish('${escapeQuotes(d.en || "")}')" title="استمع">🔊</button>
+              </div>`).join("")}
+            </div>
+          </div>`
+        : "";
+
+      const builderSlots = Array.isArray(r.builder?.slots) ? r.builder.slots : [];
+      const initialBuiltSentence = builderSlots
+        .map(s => Array.isArray(s.options) && s.options.length ? s.options[0] : "")
+        .filter(Boolean)
+        .join(" ");
+      const builderHtml = builderSlots.length
+        ? `<div class="mini-builder-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-family:var(--font-ar-badge); font-size:0.86rem; font-weight:700; color:#7dd3fc;">🧩 ورشة تركيب الجملة السريعة للمتعلم (اختر من القوائم):</span>
+              <button type="button" class="btn" style="padding:3px 10px; font-size:0.78rem;" onclick="randomizeMiniBuilder()">🎲 تكوين عشوائي</button>
+            </div>
+            <div class="builder-slots-grid">${builderSlots.map((sl, sIdx) => {
+              const sRole = ["subj", "aux", "verb", "obj", "prep"].includes(sl.role) ? "slot-" + sl.role : "slot-obj";
+              const opts = (sl.options || []).map((opt, oIdx) => `<option value="${escapeQuotes(opt)}" ${oIdx === 0 ? "selected" : ""}>${opt === "" ? "— بدون إضافة —" : opt}</option>`).join("");
+              return `<div class="builder-slot ${sRole}">
+                <span class="builder-slot-label">${formatBidiText(sl.label || ("خطوة " + (sIdx + 1)))}</span>
+                <select class="builder-slot-select" onchange="updateMiniBuilderOutput()">${opts}</select>
+              </div>`;
+            }).join("")}</div>
+            <div class="builder-output-bar">
+              <div>
+                <span style="font-size:0.76rem; color:#6ee7b7; display:block;">الجملة المُركّبة الآن:</span>
+                <div id="miniBuilderSentence" class="en-text" style="color:#fff; font-size:1.12rem; font-weight:700;">${initialBuiltSentence}</div>
+              </div>
+              <button type="button" class="speak-btn" onclick="speakEnglish(document.getElementById('miniBuilderSentence')?.textContent || '')" title="استمع للجملة المركبة">🔊</button>
+            </div>
+          </div>`
+        : "";
+
+      recipeHtml = `<div class="recipe-panel">
+        <div class="recipe-header">
+          <span class="recipe-title">${formatBidiText(r.title || "3️⃣ طريقة كتابة الجملة (خطوات التطبيق)")}</span>
+          <span class="recipe-type-pill">${typeLabel}</span>
+        </div>
+        ${bodyHtml}
+        ${drillsHtml}
+        ${builderHtml}
+      </div>`;
+    }
+
+    const liveExampleHtml = (!e.recipe && e.quickExampleEn)
+      ? `<div class="live-starter-example">
+          <div>
+            <span class="ar-badge-font" style="font-size:0.8rem; color:#6ee7b7; display:block; margin-bottom:2px;">🎯 مثال تطبيقي مباشر يوضح القاعدة:</span>
+            <div class="en-text" style="color:#fff; font-size:1.08rem;">${e.quickExampleEn}</div>
+            ${e.quickExampleAr ? `<div style="font-size:0.88rem; color:#a7f3d0; margin-top:3px;">${formatBidiText(e.quickExampleAr)}</div>` : ""}
+          </div>
+          <button class="speak-btn" onclick="speakEnglish('${escapeQuotes(e.quickExampleEn)}')" title="استمع للمثال">🔊</button>
+        </div>`
+      : "";
+
+    return `<div class="section-box">
+      <div class="pillars-grid">${topPillars.join("")}</div>
+      ${recipeHtml}
+      ${liveExampleHtml}
+      <div class="golden-rule-box" style="margin-top:0;">
+        <h4>🔑 القاعدة الذهبية (الخلاصة لتثبيت الفهم)</h4>
+        <p style="font-size:1.04rem; color:#fff; font-weight:700;">${formatBidiText(e.goldenRule)}</p>
+      </div>
+    </div>`;
+  }
+
+  function updateMiniBuilderOutput() {
+    const selects = document.querySelectorAll(".builder-slot-select");
+    const words = Array.from(selects).map(s => s.value.trim()).filter(Boolean);
+    const sentence = words.join(" ").replace(/\s+([.,!?])/g, "$1");
+    const out = document.getElementById("miniBuilderSentence");
+    if (out) out.textContent = sentence + (sentence && !/[.!?]$/.test(sentence) ? "." : "");
+  }
+
+  function randomizeMiniBuilder() {
+    document.querySelectorAll(".builder-slot-select").forEach(sel => {
+      if (sel.options.length > 1) sel.selectedIndex = Math.floor(Math.random() * sel.options.length);
+    });
+    updateMiniBuilderOutput();
+  }
+
+  function buildSlide1Tree() {
+    const t = currentLesson.tree;
+    if (!t || !t.branches || !t.branches.length) return `<div class="section-box"><p>لا يوجد مخطط تشجيري لهذا الدرس.</p></div>`;
+    const pm = t.pronounMatrix;
+    const matrixHtml = pm
+      ? `<div class="pronoun-matrix-grid">
+          <div class="pronoun-group-card">
+            <div class="ar-badge-font" style="color:#7dd3fc; font-size:0.86rem; font-weight:700; margin-bottom:4px;">👤 ${formatBidiText(pm.singularLabel || "المفرد")}</div>
+            <div class="en-text" style="color:#fff; font-size:1.05rem; margin-bottom:3px;">${pm.singularForm || ""}</div>
+            <div style="font-size:0.82rem; color:#a7f3d0;">${formatBidiText(pm.singularNote || "")}</div>
+          </div>
+          <div class="pronoun-group-card pg-plural">
+            <div class="ar-badge-font" style="color:#fde68a; font-size:0.86rem; font-weight:700; margin-bottom:4px;">👥 ${formatBidiText(pm.pluralLabel || "الجمع والمتكلم")}</div>
+            <div class="en-text" style="color:#fff; font-size:1.05rem; margin-bottom:3px;">${pm.pluralForm || ""}</div>
+            <div style="font-size:0.82rem; color:#fef3c7;">${formatBidiText(pm.pluralNote || "")}</div>
+          </div>
+        </div>`
+      : "";
+    const branchesHtml = t.branches.map(b => `<div class="tree-branch-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <span class="branch-badge">${formatBidiText(b.badge)}</span>
+        <button class="speak-btn" onclick="speakEnglish('${escapeQuotes(b.exampleEn)}')" title="استمع للمثال">🔊</button>
+      </div>
+      <div class="branch-formula">${b.formula || ""}</div>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">🎯 ${formatBidiText(b.explanation)}</p>
+      <div style="background:rgba(16,185,129,0.1); border-right:3px solid var(--emerald-light); padding:8px 12px; border-radius:8px;">
+        <div class="en-text" style="color:#fff; font-size:1.02rem;">${b.exampleEn || ""}</div>
+        <div style="font-size:0.84rem; color:#a7f3d0; margin-top:3px;">${formatBidiText(b.exampleAr)}</div>
+      </div></div>`).join("");
+    return `<div class="section-box"><h3>🌳 التشجير البصري للقاعدة</h3>${matrixHtml}<div class="tree-wrapper">
+      <div class="tree-root">${formatBidiText(t.rootTitle)}</div><div class="tree-trunk"></div>
+      <div class="tree-branches-grid">${branchesHtml}</div></div></div>`;
+  }
+
+  function buildSlide2Anatomy() {
+    const diagrams = currentLesson.anatomyDiagrams;
+    if (!diagrams || !diagrams.length) return `<div class="section-box"><p>لا توجد لوحات تشريحية لهذا الدرس.</p></div>`;
+    return diagrams.map((diag, dIdx) => {
+      const fullSentence = (diag.tokens || []).map(t => t.word).join(" ");
+      const tokensHtml = (diag.tokens || []).map((tok, tIdx) => {
+        const roleClass = ["subj", "aux", "verb", "obj", "prep"].includes(tok.role) ? "role-" + tok.role : "role-obj";
+        return `<div class="token-block ${roleClass}" id="tok-${dIdx}-${tIdx}"
+          onmouseenter="focusAnatomyToken(${dIdx}, ${tIdx})"
+          onmouseleave="resetAnatomyFocus(${dIdx})"
+          onclick="focusAnatomyToken(${dIdx}, ${tIdx})">
+          <div class="token-word">${tok.word}</div><div class="token-role">${tok.roleLabel || ""}</div>
+          ${tok.subNote ? `<div class="token-note">${formatBidiText(tok.subNote)}</div>` : ""}</div>`;
+      }).join("");
+      return `<div class="anatomy-card" id="anat-card-${dIdx}"><div class="anatomy-header">
+        <span class="anatomy-label">🔬 ${formatBidiText(diag.label)}</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:0.78rem; color:var(--text-secondary);">👆 المس أي كلمة لعزل أسهمها</span>
+          <button class="speak-btn" onclick="speakEnglish('${escapeQuotes(fullSentence)}')" title="استمع للجملة كاملة">🔊</button>
+        </div></div>
+        <div class="svg-board-container" id="svg-wrap-${dIdx}" style="position:relative;">
+          <svg id="svg-canvas-${dIdx}" style="width:100%; height:72px; display:block; overflow:visible;"></svg>
+          <div class="tokens-row" id="tokens-row-${dIdx}">${tokensHtml}</div></div></div>`;
+    }).join("");
+  }
+
+  function focusAnatomyToken(dIdx, tIdx) {
+    const diag = (currentLesson.anatomyDiagrams || [])[dIdx];
+    if (!diag) return;
+    const arrows = diag.arrows || [];
+    const connectedTokens = new Set([tIdx]);
+    arrows.forEach((arr, aIdx) => {
+      const groupEl = document.getElementById(`arr-grp-${dIdx}-${aIdx}`);
+      const isRelated = arr.from === tIdx || arr.to === tIdx;
+      if (isRelated) { connectedTokens.add(arr.from); connectedTokens.add(arr.to); }
+      if (groupEl) groupEl.classList.toggle("dimmed", !isRelated);
+    });
+    (diag.tokens || []).forEach((_, idx) => {
+      const el = document.getElementById(`tok-${dIdx}-${idx}`);
+      if (!el) return;
+      el.classList.toggle("active-focus", idx === tIdx);
+      el.classList.toggle("dimmed", !connectedTokens.has(idx));
+    });
+  }
+
+  function resetAnatomyFocus(dIdx) {
+    const diag = (currentLesson.anatomyDiagrams || [])[dIdx];
+    if (!diag) return;
+    (diag.arrows || []).forEach((_, aIdx) => {
+      const groupEl = document.getElementById(`arr-grp-${dIdx}-${aIdx}`);
+      if (groupEl) groupEl.classList.remove("dimmed");
+    });
+    (diag.tokens || []).forEach((_, idx) => {
+      const el = document.getElementById(`tok-${dIdx}-${idx}`);
+      if (el) { el.classList.remove("active-focus"); el.classList.remove("dimmed"); }
+    });
+  }
+
+  function drawAllSvgArrows() {
+    const diagrams = currentLesson.anatomyDiagrams || [];
+    diagrams.forEach((diag, dIdx) => {
+      const wrap = document.getElementById(`svg-wrap-${dIdx}`);
+      const svg = document.getElementById(`svg-canvas-${dIdx}`);
+      if (!wrap || !svg) return;
+      const arrows = diag.arrows || [];
+      if (!arrows.length) { svg.style.height = "10px"; return; }
+      const wrapRect = wrap.getBoundingClientRect();
+      svg.setAttribute("width", wrap.scrollWidth); svg.setAttribute("height", "76");
+      let defs = `<defs>`, paths = "";
+      arrows.forEach((arr, aIdx) => {
+        const fromEl = document.getElementById(`tok-${dIdx}-${arr.from}`);
+        const toEl = document.getElementById(`tok-${dIdx}-${arr.to}`);
+        if (!fromEl || !toEl) return;
+        const r1 = fromEl.getBoundingClientRect(), r2 = toEl.getBoundingClientRect();
+        const x1 = (r1.left - wrapRect.left) + r1.width / 2 + wrap.scrollLeft;
+        const x2 = (r2.left - wrapRect.left) + r2.width / 2 + wrap.scrollLeft;
+        const yBase = 70, arcHeight = Math.max(14, 52 - aIdx * 16), midX = (x1 + x2) / 2;
+        const color = arr.color || "#fbbf24", markerId = `arrow-${dIdx}-${aIdx}`;
+        defs += `<marker id="${markerId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="${color}" /></marker>`;
+        const labelStr = String(arr.label || "");
+        const boxW = Math.max(106, labelStr.length * 8.4 + 28), boxY = Math.max(2, arcHeight - 24);
+        paths += `<g class="svg-arrow-group" id="arr-grp-${dIdx}-${aIdx}">
+          <path d="M ${x1} ${yBase} Q ${midX} ${arcHeight - 25} ${x2} ${yBase - 4}" fill="none" stroke="${color}" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#${markerId})" />
+          <rect x="${midX - boxW / 2}" y="${boxY}" width="${boxW}" height="22" rx="7" fill="#04120d" stroke="${color}" stroke-width="1" />
+          <text x="${midX}" y="${boxY + 15}" fill="${color}" font-family="Alyamama, Baloo Bhaijaan 2, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle">${labelStr}</text>
+        </g>`;
+      });
+      svg.innerHTML = defs + paths;
+    });
+  }
+  window.addEventListener("resize", () => { if (currentSlide === 2 || showAllSlides) drawAllSvgArrows(); });
+
+  function buildSlide3ExamplesAndMistakes() {
+    const examplesHtml = (currentLesson.examples || []).map(ex => {
+      const sentenceText = (ex.parts || []).map(p => p.text).join(" ");
+      const pillsHtml = (ex.parts || []).map(p => {
+        const cls = ["subj", "aux", "verb", "obj", "prep"].includes(p.role) ? "role-" + p.role : "role-obj";
+        return `<span class="w-pill ${cls}">${p.text}</span>`;
+      }).join("");
+      return `<div class="example-card"><div class="example-top">
+        <div class="colored-sentence">${pillsHtml}</div>
+        <button class="speak-btn" onclick="speakEnglish('${escapeQuotes(sentenceText)}')" title="استمع للجملة">🔊</button></div>
+        <div style="color:#fff; font-weight:700; font-size:0.95rem; margin-bottom:4px;">${formatBidiText(ex.arabic)}</div>
+        <div style="color:var(--text-secondary); font-size:0.85rem;">🔑 ${formatBidiText(ex.why)}</div></div>`;
+    }).join("");
+    const mistakesHtml = (currentLesson.mistakes || []).map(m => `<div class="mistake-grid">
+      <div class="mistake-wrong"><div class="ar-badge-font" style="color:#fca5a5; font-size:0.84rem; margin-bottom:4px;">❌ خطأ شائع:</div>
+        <div class="en-text" style="text-decoration:line-through; text-decoration-thickness:1.25px; text-decoration-color:rgba(248,113,113,0.5); color:rgba(255,255,255,0.78);">${m.wrong}</div></div>
+      <div class="mistake-right"><div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="ar-badge-font" style="color:#6ee7b7; font-size:0.84rem; font-weight:700;">✅ الصواب:</span>
+        <button class="speak-btn" style="width:28px; height:28px; font-size:0.85rem;" onclick="speakEnglish('${escapeQuotes(m.right)}')">🔊</button></div>
+        <div class="en-text" style="color:#fff; margin-top:2px;">${m.right}</div></div></div>
+      <p style="font-size:0.85rem; color:#fde68a; margin:6px 0 14px 0;">📌 السبب: ${formatBidiText(m.reason)}</p>`).join("");
+    const f = currentLesson.forms;
+    const formsHtml = (f && (f.affirmative || f.negative || f.question))
+      ? `<div class="section-box">
+          <h3>🔄 الصيغ الثلاث للجملة (إثبات • نفي • سؤال)</h3>
+          <div class="forms-triad-grid">
+            ${f.affirmative ? `<div class="form-triad-card f-aff">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="ar-badge-font" style="color:#6ee7b7; font-size:0.84rem; font-weight:700;">✅ الإثبات (Affirmative)</span>
+                <button class="speak-btn" style="width:28px; height:28px; font-size:0.85rem;" onclick="speakEnglish('${escapeQuotes(f.affirmative.en)}')">🔊</button>
+              </div>
+              <div class="en-text" style="color:#fff; font-size:1.02rem;">${f.affirmative.en || ""}</div>
+              <div style="font-size:0.82rem; color:#a7f3d0;">${formatBidiText(f.affirmative.ar || "")}</div>
+            </div>` : ""}
+            ${f.negative ? `<div class="form-triad-card f-neg">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="ar-badge-font" style="color:#fca5a5; font-size:0.84rem; font-weight:700;">🚫 النفي (Negative)</span>
+                <button class="speak-btn" style="width:28px; height:28px; font-size:0.85rem;" onclick="speakEnglish('${escapeQuotes(f.negative.en)}')">🔊</button>
+              </div>
+              <div class="en-text" style="color:#fff; font-size:1.02rem;">${f.negative.en || ""}</div>
+              <div style="font-size:0.82rem; color:#fecaca;">${formatBidiText(f.negative.ar || "")}</div>
+            </div>` : ""}
+            ${f.question ? `<div class="form-triad-card f-que">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="ar-badge-font" style="color:#7dd3fc; font-size:0.84rem; font-weight:700;">❓ السؤال (Question)</span>
+                <button class="speak-btn" style="width:28px; height:28px; font-size:0.85rem;" onclick="speakEnglish('${escapeQuotes(f.question.en)}')">🔊</button>
+              </div>
+              <div class="en-text" style="color:#fff; font-size:1.02rem;">${f.question.en || ""}</div>
+              <div style="font-size:0.82rem; color:#bae6fd;">${formatBidiText(f.question.ar || "")}</div>
+            </div>` : ""}
+          </div>
+        </div>`
+      : "";
+    return `${formsHtml}<div class="section-box"><h3>🎯 أمثلة ملونة ومسموعة</h3>${examplesHtml}</div>
+      ${mistakesHtml ? `<div class="section-box"><h3>⚠️ احذر من هذه الأخطاء</h3>${mistakesHtml}</div>` : ""}`;
+  }
+
+  function buildSlide4Quiz() {
+    const qs = currentLesson.quiz || [];
+    const qHtml = qs.map((q, qIdx) => {
+      const answeredIdx = quizAnswers[qIdx], isAnswered = typeof answeredIdx === "number";
+      const optsHtml = (q.options || []).map((opt, oIdx) => {
+        let extraClass = "", statusIcon = "";
+        if (isAnswered) {
+          if (oIdx === q.correctIndex) { extraClass = "correct"; statusIcon = "✅"; }
+          else if (oIdx === answeredIdx) { extraClass = "wrong"; statusIcon = "❌"; }
+        }
+        return `<button class="quiz-option-btn ${extraClass}" ${isAnswered ? "disabled" : ""} onclick="answerQuiz(${qIdx}, ${oIdx})"><span>${opt}</span><span>${statusIcon}</span></button>`;
+      }).join("");
+      return `<div class="example-card"><div style="font-weight:700; color:#fff; font-size:1.02rem; margin-bottom:12px;">${qIdx + 1}. ${formatBidiText(q.question)}</div>${optsHtml}
+        ${isAnswered ? `<div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:rgba(16,185,129,0.12); color:#a7f3d0; font-size:0.9rem;">💡 ${formatBidiText(q.explanation)}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="section-box"><h3>🏆 اختبر فهمك للقاعدة الآن (${qs.length} أسئلة)</h3>${qHtml}</div>${buildFollowupStudioHtml()}`;
+  }
+
+  function buildFollowupStudioHtml() {
+    return `<div class="followup-box"><h4>🔄 استكمال وتعمّق على نفس القاعدة (بدون البدء من الصفر)</h4>
+      <p style="font-size:0.88rem; color:var(--text-secondary);">تريد التدرب أكثر أو بقي في ذهنك تساؤل حول نفس القاعدة؟ اختر ما يناسبك ليُضاف مباشرة هنا:</p>
+      <div class="followup-actions-grid">
+        <button type="button" class="followup-card-btn ${activeFollowupType === 'more_questions' ? 'active' : ''}" data-ftype="more_questions" onclick="toggleFollowupDrawer('more_questions')"><span class="f-title">➕ أسئلة إضافية (تحدي جديد)</span><span class="f-desc">توليد 5 أسئلة جديدة وإضافتها للاختبار الحالي</span></button>
+        <button type="button" class="followup-card-btn ${activeFollowupType === 'simpler' ? 'active' : ''}" data-ftype="simpler" onclick="toggleFollowupDrawer('simpler')"><span class="f-title">🤔 لم أفهم / أريد شرحاً أبسط</span><span class="f-desc">إعادة تبسيط نفس القاعدة بتشبيه حياتي وأمثلة أسهل</span></button>
+        <button type="button" class="followup-card-btn ${activeFollowupType === 'branch_question' ? 'active' : ''}" data-ftype="branch_question" onclick="toggleFollowupDrawer('branch_question')"><span class="f-title">🔍 سؤال تابع (ليش هذا الزمن؟ النفي؟...)</span><span class="f-desc">اسأل أي استفسار إضافي مرتبط بنفس القاعدة الحالية</span></button>
+      </div>
+      <div id="followupDrawer" class="followup-drawer ${activeFollowupType ? 'open' : ''}"><div id="followupDrawerBody"></div></div></div>`;
+  }
+
+  function answerQuiz(qIdx, optIdx) { quizAnswers[qIdx] = optIdx; renderStageContent(); if (activeFollowupType) renderFollowupDrawerBody(); }
+  function getSavedLessons() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } }
+  function updateSavedCountBadge() { document.getElementById("savedCountBadge").textContent = getSavedLessons().length; }
+  function saveCurrentLesson() {
+    const list = getSavedLessons();
+    const existsIdx = list.findIndex(item => item.title === currentLesson.title);
+    const entry = { ...currentLesson, savedAt: new Date().toLocaleDateString("ar-SA") };
+    if (existsIdx > -1) list[existsIdx] = entry; else list.unshift(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); updateSavedCountBadge(); showToast("💾 تم حفظ الشرح مع كافة إضافاته في مكتبتك!");
+  }
+  function openLibraryModal() {
+    const modal = document.getElementById("libraryModal"), container = document.getElementById("libraryListContainer"), list = getSavedLessons();
+    if (!list.length) container.innerHTML = `<p style="text-align:center; color:var(--text-secondary); padding:20px;">مكتبتك فارغة حالياً. احفظ أي قاعدة تشرحها لتجدها هنا دائماً!</p>`;
+    else container.innerHTML = list.map((item, idx) => `<div class="saved-item-card">
+      <div>${(item.ruleNameEn || item.ruleNameAr) ? `<div style="font-size:0.78rem; color:#7dd3fc; margin-bottom:2px;">📘 <span class="en-text">${item.ruleNameEn || ""}</span> ${item.ruleNameAr ? "• " + item.ruleNameAr : ""}</div>` : ""}
+        <div style="font-weight:800; color:#fff; font-size:1rem;">${formatBidiText(item.title)}</div>
+        <div style="font-size:0.8rem; color:var(--text-secondary);">تاريخ الحفظ: ${item.savedAt || ""} • الأسئلة: ${(item.quiz || []).length}</div></div>
+      <div style="display:flex; gap:8px;"><button class="btn btn-primary" style="padding:5px 12px; font-size:0.84rem;" onclick="loadSavedLesson(${idx})">فتح</button>
+        <button class="btn" style="padding:5px 10px; font-size:0.84rem; color:#fca5a5;" onclick="deleteSavedLesson(${idx})">🗑️</button></div></div>`).join("");
+    modal.classList.add("open");
+  }
+  function closeLibraryModal() { document.getElementById("libraryModal").classList.remove("open"); }
+  function loadSavedLesson(idx) {
+    const list = getSavedLessons();
+    if (!list[idx]) return;
+    currentLesson = normalizeLessonData(list[idx]);
+    lessonBundle = [currentLesson];
+    activeLessonIdx = 0;
+    currentSlide = 0;
+    quizAnswers = {};
+    activeFollowupType = null;
+    showAllSlides = false;
+    document.getElementById("toggleAllViewBtn").textContent = "👁️ عرض كل الشرائح معاً";
+    renderLessonBoard();
+    updateCornerExtraTrigger();
+    closeLibraryModal();
+    toggleCurtain(false);
+    showToast("📖 تم تحميل القاعدة من مكتبتك!");
+  }
+  function deleteSavedLesson(idx) { const list = getSavedLessons(); list.splice(idx, 1); localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); updateSavedCountBadge(); openLibraryModal(); }
+  function escapeQuotes(str) { return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    else fallbackCopy(text, successMsg);
+  }
+  function fallbackCopy(text, successMsg) {
+    const temp = document.createElement("textarea"); temp.value = text; document.body.appendChild(temp); temp.select(); document.execCommand("copy"); document.body.removeChild(temp); showToast(successMsg);
+  }
+  function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200); }
+  window._attachImageWithPrompt = false; window._extraPopupUnlocked = false;
+  function handleAttachWithPromptToggle(checked) {
+    window._attachImageWithPrompt = Boolean(checked);
+    const modeSection = document.getElementById("explanationModeSection");
+    if (modeSection) modeSection.style.display = window._attachImageWithPrompt ? "none" : "block";
+    renderPromptImageStatus();
+    showToast(window._attachImageWithPrompt ? "✔ تم تفعيل وضع إرفاق الصورة مع البرومبت وإخفاء نوع الشرح." : "تم إظهار خيار نوع الشرح من جديد.");
+  }
+  function renderPromptImageStatus() {
+    const box = document.getElementById("promptAttachedImageStatus"); if (!box) return;
+    if (!window._attachImageWithPrompt) { box.innerHTML = `غير مفعّل — ارفع الصورة مباشرة في محادثة الذكاء الاصطناعي بعد نسخ البرومبت.`; return; }
+    box.innerHTML = `<span style="color:#fde68a;">✔ تم تحديد خيار إرفاق الصورة مع البرومبت: عند نسخ البرومبت أرفق الصورة في الذكاء الاصطناعي وسيقرؤها ويحللها تلقائياً.</span>`;
+  }
+  function ensureExtraNotesPopupDom() {
+    if (!document.getElementById("extraNotesCornerBtn")) {
+      const cornerBtn = document.createElement("button"); cornerBtn.id = "extraNotesCornerBtn"; cornerBtn.type = "button"; cornerBtn.onclick = openExtraNotesPopup;
+      cornerBtn.style.cssText = "position:fixed;bottom:22px;right:22px;z-index:1200;display:none;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;border:1px solid #7dd3fc;box-shadow:0 10px 28px rgba(2,132,199,0.45);font-family:var(--font-ar-badge);font-weight:500;font-size:0.9rem;cursor:pointer";
+      cornerBtn.innerHTML = `<span>📖 الشرح الإضافي</span><span id="extraNotesCountBadge" style="background:rgba(0,0,0,0.28); padding:1px 8px; border-radius:999px; font-size:0.8rem;">0</span>`;
+      document.body.appendChild(cornerBtn);
+    }
+    if (!document.getElementById("extraNotesPopupModal")) {
+      const modal = document.createElement("div"); modal.id = "extraNotesPopupModal"; modal.className = "modal-backdrop"; modal.onclick = e => { if (e.target === modal) closeExtraNotesPopup(); };
+      modal.innerHTML = `<div class="modal-card" style="max-width:740px;"><div class="modal-head"><h3 class="ar-badge-font" style="color:#fff; font-size:1.12rem;">📖 الشرح الإضافي والتساؤلات التابعة لنفس القاعدة</h3><button class="btn" style="padding:4px 10px;" onclick="closeExtraNotesPopup()">✕</button></div><div class="modal-body" id="extraNotesPopupBody"></div></div>`;
+      document.body.appendChild(modal);
+    }
+  }
+  function updateCornerExtraTrigger() {
+    ensureExtraNotesPopupDom();
+    const btn = document.getElementById("extraNotesCornerBtn"), badge = document.getElementById("extraNotesCountBadge"), notes = currentLesson.extraNotes || [];
+    const shouldShow = Boolean(window._extraPopupUnlocked || notes.length > 0);
+    btn.style.display = shouldShow ? "inline-flex" : "none"; badge.textContent = String(notes.length);
+  }
+  function openExtraNotesPopup() {
+    ensureExtraNotesPopupDom();
+    window._extraPopupUnlocked = true;
+    const body = document.getElementById("extraNotesPopupBody");
+    const notes = currentLesson.extraNotes || [];
+    body.innerHTML = notes.length ? notes.map((n, i) => {
+      const hasStructured = Boolean(n.directVerdict || n.keyDifference || n.quickTest);
+      const innerHtml = hasStructured
+        ? `<div class="followup-structured-grid">
+            ${n.directVerdict ? `<div class="followup-mini-card verdict"><span class="followup-mini-label" style="color:#6ee7b7;">🎯 الحكم المباشر</span><p style="font-size:0.95rem;">${formatBidiText(n.directVerdict)}</p></div>` : ""}
+            ${n.keyDifference ? `<div class="followup-mini-card diff"><span class="followup-mini-label" style="color:#7dd3fc;">⚖️ الفرق الجوهري / التشبيه</span><p style="font-size:0.95rem;">${formatBidiText(n.keyDifference)}</p></div>` : ""}
+            ${n.quickTest ? `<div class="followup-mini-card test"><span class="followup-mini-label" style="color:#fde68a;">⚡ قاعدة التمييز السريع</span><p style="font-size:0.95rem;">${formatBidiText(n.quickTest)}</p></div>` : ""}
+          </div>`
+        : `<p style="font-size:0.98rem;">${formatBidiText(n.explanation)}</p>`;
+      return `<div class="extra-note-card" style="margin-top:0;"><h5>📌 ${i + 1}. ${formatBidiText(n.title)}</h5>${innerHtml}</div>`;
+    }).join("")
+      : `<p style="color:var(--text-secondary); font-size:0.92rem;">تم تفعيل نافذة الشرح الإضافي. اختر <strong>«لم أفهم / أريد شرحاً أبسط»</strong> أو <strong>«سؤال تابع...»</strong> وألصق كود JSON ليُعرض هنا مباشرة.</p>`;
+    document.getElementById("extraNotesPopupModal").classList.add("open");
+  }
+  function closeExtraNotesPopup() { const modal = document.getElementById("extraNotesPopupModal"); if (modal) modal.classList.remove("open"); }
+  const _origToggleFollowupDrawer = toggleFollowupDrawer;
+  toggleFollowupDrawer = function(type) { if (type === "simpler" || type === "branch_question") { window._extraPopupUnlocked = true; updateCornerExtraTrigger(); } _origToggleFollowupDrawer(type); };
+
+  updateSavedCountBadge(); renderLessonBoard(); updateCornerExtraTrigger();
+</script>
+</body>
+</html>
