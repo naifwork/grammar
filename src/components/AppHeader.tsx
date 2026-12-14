@@ -74,7 +74,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             onClick={() => onSelectRoom('grammar')}
             aria-current={activeRoom === 'grammar' ? 'page' : undefined}
           >
-            📐 غرفة القواعد
+            🧩 غرفة القواعد
           </button>
           <button
             type="button"

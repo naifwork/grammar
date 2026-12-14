@@ -146,7 +146,20 @@ export interface GrammarLesson {
   quiz: QuizQuestion[];
   extraNotes: ExtraNote[];
   savedAt?: string;
+  type?: 'grammar';
 }
+
+export interface SavedImageLesson {
+  type: 'image_lesson';
+  id: string;
+  title: string;
+  imageName: string;
+  imageUrl: string;
+  imageLesson: ImageRuleLesson;
+  savedAt: string;
+}
+
+export type SavedLibraryItem = GrammarLesson | SavedImageLesson;
 
 export interface FollowupPayload {
   followupType: FollowupType;

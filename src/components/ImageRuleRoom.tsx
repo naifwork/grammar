@@ -17,6 +17,8 @@ interface ImageRuleRoomProps {
   onCopyText: (text: string, msg: string) => void;
   onShowToast: (msg: string) => void;
   onStudyParentRule: (parentRuleName: string) => void;
+  onSaveImageLesson: (lesson: ImageRuleLesson, imageUrl: string, imageName: string) => void;
+  initialLoadedLesson?: { imageUrl: string; imageName: string; lesson: ImageRuleLesson } | null;
 }
 
 const SECTION_TYPE_META: Record<
@@ -48,6 +50,8 @@ export const ImageRuleRoom: React.FC<ImageRuleRoomProps> = ({
   onCopyText,
   onShowToast,
   onStudyParentRule,
+  onSaveImageLesson,
+  initialLoadedLesson,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const sectionCardRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -78,6 +82,22 @@ export const ImageRuleRoom: React.FC<ImageRuleRoomProps> = ({
   const [bridgeOpen, setBridgeOpen] = useState<boolean>(false);
   const [openSections, setOpenSections] = useState<Record<number, boolean>>({});
   const [revealedExercises, setRevealedExercises] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (initialLoadedLesson) {
+      setImageUrl(initialLoadedLesson.imageUrl);
+      setImageName(initialLoadedLesson.imageName);
+      setImageLesson(initialLoadedLesson.lesson);
+      setIsObjectUrl(false);
+      setStudioOpen(false);
+      setBridgeOpen(false);
+      setOpenSections({ 0: true });
+      setActiveSectionIdx(0);
+      setShowRegions(true);
+      setEditRegionsMode(false);
+      setRevealedExercises({});
+    }
+  }, [initialLoadedLesson]);
 
   // Cleanup object URLs on change/unmount
   useEffect(() => {
@@ -361,6 +381,14 @@ export const ImageRuleRoom: React.FC<ImageRuleRoomProps> = ({
 
               {imageUrl && imageLesson && (
                 <>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    style={{ padding: '5px 12px', fontSize: '0.8rem' }}
+                    onClick={() => onSaveImageLesson(imageLesson, imageUrl, imageName || 'صفحة كتاب')}
+                  >
+                    💾 حفظ في المكتبة
+                  </button>
                   <button
                     type="button"
                     className={`btn ${showRegions ? 'btn-sky' : ''}`}
@@ -1159,15 +1187,37 @@ export const ImageRuleRoom: React.FC<ImageRuleRoomProps> = ({
 
       {/* Full-Width Bottom Workspace for Extra & Deep Explanations */}
       {imageLesson && (
-        <ImageDeepDivePanel
-          lesson={imageLesson}
-          activeSectionIdx={activeSectionIdx}
-          onAddDeepNote={handleAddDeepNote}
-          onDeleteDeepNote={handleDeleteDeepNote}
-          onSpeak={onSpeak}
-          onCopyText={onCopyText}
-          onShowToast={onShowToast}
-        />
+        <>
+          <ImageDeepDivePanel
+            lesson={imageLesson}
+            activeSectionIdx={activeSectionIdx}
+            onAddDeepNote={handleAddDeepNote}
+            onDeleteDeepNote={handleDeleteDeepNote}
+            onSpeak={onSpeak}
+            onCopyText={onCopyText}
+            onShowToast={onShowToast}
+          />
+
+          <div style={{ marginTop: '20px' }}>
+            <button
+              type="button"
+              className="btn btn-sky board-card"
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                padding: '16px 20px',
+                fontSize: '1.05rem',
+                fontWeight: 800,
+                background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.2))',
+                border: '1px solid rgba(56, 189, 248, 0.5)',
+                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)',
+              }}
+              onClick={() => onStudyParentRule(imageLesson.title || imageName || 'قاعدة الصفحة')}
+            >
+              🧠 لم أفهم كامل القاعدة — انقلني لغرفة القواعد للشرح التفصيلي
+            </button>
+          </div>
+        </>
       )}
     </section>
   );

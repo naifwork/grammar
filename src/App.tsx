@@ -10,12 +10,16 @@ import type {
   ExplanationMode,
   FollowupPayload,
   GrammarLesson,
+  ImageRuleLesson,
   RoomView,
+  SavedImageLesson,
+  SavedLibraryItem,
 } from './types/grammar';
 import {
   DEFAULT_LESSON,
   STORAGE_KEY,
   buildGrammarPrompt,
+  compressImageToDataUrl,
   extractAndCleanJson,
   normalizeLessonData,
 } from './utils/grammarEngine';
@@ -36,7 +40,7 @@ function getInitialRoom(): RoomView {
   return 'portal';
 }
 
-function readSavedLessons(): GrammarLesson[] {
+function readSavedLessons(): SavedLibraryItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
@@ -123,8 +127,13 @@ export default function App() {
   );
 
   // Saved Library State
-  const [savedLessons, setSavedLessons] = useState<GrammarLesson[]>(readSavedLessons);
+  const [savedLessons, setSavedLessons] = useState<SavedLibraryItem[]>(readSavedLessons);
   const [libraryOpen, setLibraryOpen] = useState<boolean>(false);
+  const [initialLoadedImageLesson, setInitialLoadedImageLesson] = useState<{
+    imageUrl: string;
+    imageName: string;
+    lesson: ImageRuleLesson;
+  } | null>(null);
 
   // Room 1: Grammar Room State
   const [curtainOpen, setCurtainOpen] = useState<boolean>(false);
@@ -279,7 +288,7 @@ export default function App() {
 
   const handleLoadSavedLesson = (idx: number) => {
     const item = savedLessons[idx];
-    if (!item) return;
+    if (!item || item.type === 'image_lesson') return;
     const normalized = normalizeLessonData(item as unknown as Record<string, unknown>);
     setLessonBundle([normalized]);
     setActiveLessonIdx(0);
@@ -289,6 +298,45 @@ export default function App() {
     setLibraryOpen(false);
     setActiveRoom('grammar');
     showToast('📖 تم تحميل القاعدة من مكتبتك!');
+  };
+
+  const handleSaveImageLesson = async (
+    lesson: ImageRuleLesson,
+    rawImageUrl: string,
+    imageName: string
+  ) => {
+    showToast('⏳ جاري ضغط الصورة وحفظ الدرس في المكتبة...');
+    const compressedUrl = await compressImageToDataUrl(rawImageUrl, 1100, 0.8);
+    const entry: SavedImageLesson = {
+      type: 'image_lesson',
+      id: `img-lesson-${Date.now()}`,
+      title: lesson.title || imageName,
+      imageName,
+      imageUrl: compressedUrl,
+      imageLesson: lesson,
+      savedAt: new Date().toLocaleDateString('ar-SA'),
+    };
+    const next = [entry, ...savedLessons.filter(it => it.title !== entry.title)];
+    setSavedLessons(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore quota error
+    }
+    showToast('💾 تم حفظ صفحة الكتاب والشرح التفاعلي في مكتبتك!');
+  };
+
+  const handleLoadSavedImageLesson = (idx: number) => {
+    const item = savedLessons[idx];
+    if (!item || item.type !== 'image_lesson') return;
+    setInitialLoadedImageLesson({
+      imageUrl: item.imageUrl,
+      imageName: item.imageName,
+      lesson: item.imageLesson,
+    });
+    setLibraryOpen(false);
+    setActiveRoom('image');
+    showToast('📖 تم تحميل صفحة الكتاب من مكتبتك!');
   };
 
   const handleDeleteSavedLesson = (idx: number) => {
@@ -415,6 +463,8 @@ export default function App() {
           onCopyText={handleCopyText}
           onShowToast={showToast}
           onStudyParentRule={handleStudyParentRule}
+          onSaveImageLesson={handleSaveImageLesson}
+          initialLoadedLesson={initialLoadedImageLesson}
         />
       </div>
 
@@ -423,6 +473,7 @@ export default function App() {
         lessons={savedLessons}
         onClose={() => setLibraryOpen(false)}
         onLoadLesson={handleLoadSavedLesson}
+        onLoadImageLesson={handleLoadSavedImageLesson}
         onDeleteLesson={handleDeleteSavedLesson}
       />
 

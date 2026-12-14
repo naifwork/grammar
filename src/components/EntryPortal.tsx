@@ -26,8 +26,8 @@ export const EntryPortal: React.FC<EntryPortalProps> = ({
           onClick={onEnterGrammarRoom}
         >
           <div>
-            <div className="portal-icon-box portal-icon-emerald" aria-hidden="true">
-              📐
+            <div className="portal-icon-box portal-icon-emerald" aria-hidden="true" style={{ borderRadius: '12px' }}>
+              🧱
             </div>
             <h3
               style={{
